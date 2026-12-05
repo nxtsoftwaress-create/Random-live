@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ensureSocket, type ManagedSocket } from "../websocket/socket";
 import { useAuthStore } from "../store/auth.store";
-import { useSettingsStore } from "../store/settings.store";
+import { buildQueuePayload } from "../store/settings.store";
 import { useRoomStore } from "../store/room.store";
 import { tryRefreshAuth } from "../services/auth.api";
 import type { SocketErrorPayload } from "../types/socket";
@@ -44,8 +44,7 @@ export function useSocket(): ManagedSocket | null {
         if (!s.connected) s.connect();
 
         if (useRoomStore.getState().phase === "searching") {
-          const { mode, language, interests } = useSettingsStore.getState();
-          s.emit("queue_join", { mode, language, interests });
+          s.emit("queue_join", buildQueuePayload());
         }
       })();
     };

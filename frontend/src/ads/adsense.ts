@@ -44,7 +44,7 @@ export const adsEnabled = ADSENSE_CLIENT_ID !== "";
 
 export const ADSENSE_SLOTS = {
   landing: (import.meta.env.VITE_ADSENSE_SLOT_LANDING ?? "").trim(),
-  matchmaking: (import.meta.env.VITE_ADSENSE_SLOT_MATCHMAKING ?? "").trim(),
+  content: (import.meta.env.VITE_ADSENSE_SLOT_CONTENT ?? "").trim(),
 } as const;
 
 export type AdPlacement = keyof typeof ADSENSE_SLOTS;

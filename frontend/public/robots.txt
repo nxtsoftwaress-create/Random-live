@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# In-flow / in-call views: no standalone content to index.
+Disallow: /live
+Disallow: /matchmaking
+Disallow: /permissions
+Disallow: /preferences
+
+Sitemap: https://random-live.vercel.app/sitemap.xml

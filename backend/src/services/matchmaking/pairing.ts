@@ -8,6 +8,11 @@
  *    both waiting should meet a random stranger, not always the same neighbour
  *    at the head of the queue — but nobody may starve, so users who have waited
  *    twice the widen window are promoted ahead of the shuffle.
+ *
+ * Optional filters (gender, country, topic, age range) are strict while both
+ * people are still inside the widen window, then relax so a narrow filter can
+ * never leave someone waiting forever in a small queue. Unknown values
+ * ("any" / not set) always count as a match — we never guess.
  */
 
 export interface Candidate {
@@ -16,6 +21,19 @@ export interface Candidate {
   language: string;
   interests: string[];
   joinedAt: number; // epoch ms
+  /** What this user says they are. "any" = not shared. */
+  gender?: string;
+  /** Who this user wants to meet. "any" = no preference. */
+  matchGender?: string;
+  /** Where this user is from / wants to meet people from. "any" = anywhere. */
+  country?: string;
+  /** Topic this user wants to talk about. "any" = anything. */
+  topic?: string;
+  /** Self-declared age, when shared. */
+  age?: number | null;
+  /** Accepted partner age range (inclusive). */
+  ageMin?: number;
+  ageMax?: number;
 }
 
 export interface PairingContext {
@@ -39,6 +57,59 @@ export function languageCompatible(a: Candidate, b: Candidate, ctx: PairingConte
   return waitedMs(a, ctx) >= ctx.widenMs && waitedMs(b, ctx) >= ctx.widenMs;
 }
 
+/** Does `other` fit the gender `self` asked for? Unknowns never block. */
+export function genderCompatible(self: Candidate, other: Candidate): boolean {
+  const want = self.matchGender ?? "any";
+  if (want === "any") return true;
+  if (!other.gender || other.gender === "any") return true;
+  return want === other.gender;
+}
+
+/** Same country, or either side chose "anywhere". */
+export function countryCompatible(a: Candidate, b: Candidate): boolean {
+  const aCountry = a.country ?? "any";
+  const bCountry = b.country ?? "any";
+  return aCountry === "any" || bCountry === "any" || aCountry === bCountry;
+}
+
+/** Same topic, or either side chose "any topic". */
+export function topicCompatible(a: Candidate, b: Candidate): boolean {
+  const aTopic = a.topic ?? "any";
+  const bTopic = b.topic ?? "any";
+  return aTopic === "any" || bTopic === "any" || aTopic === bTopic;
+}
+
+/** Is `other`'s age inside the range `self` asked for? Unknown ages pass. */
+export function ageCompatible(self: Candidate, other: Candidate): boolean {
+  if (other.age === null || other.age === undefined) return true;
+  const min = self.ageMin ?? 18;
+  const max = self.ageMax ?? 99;
+  return other.age >= min && other.age <= max;
+}
+
+/** All optional filters, checked in both directions (filters are mutual). */
+export function filtersCompatible(a: Candidate, b: Candidate): boolean {
+  return (
+    genderCompatible(a, b) &&
+    genderCompatible(b, a) &&
+    countryCompatible(a, b) &&
+    topicCompatible(a, b) &&
+    ageCompatible(a, b) &&
+    ageCompatible(b, a)
+  );
+}
+
+/**
+ * May these two be paired right now?
+ * Language and filters must pass, unless both have waited out the widen
+ * window — at that point any pair beats an endless search.
+ */
+export function compatible(a: Candidate, b: Candidate, ctx: PairingContext): boolean {
+  if (!languageCompatible(a, b, ctx)) return false;
+  if (filtersCompatible(a, b)) return true;
+  return waitedMs(a, ctx) >= ctx.widenMs && waitedMs(b, ctx) >= ctx.widenMs;
+}
+
 export function interestOverlap(a: Candidate, b: Candidate): number {
   if (a.interests.length === 0 || b.interests.length === 0) return 0;
   const setB = new Set(b.interests);
@@ -47,9 +118,24 @@ export function interestOverlap(a: Candidate, b: Candidate): number {
   return shared;
 }
 
-/** Higher is better: shared interests dominate, then longest waiting pair. */
+function sharesTopic(a: Candidate, b: Candidate): boolean {
+  const aTopic = a.topic ?? "any";
+  return aTopic !== "any" && aTopic === (b.topic ?? "any");
+}
+
+function sharesCountry(a: Candidate, b: Candidate): boolean {
+  const aCountry = a.country ?? "any";
+  return aCountry !== "any" && aCountry === (b.country ?? "any");
+}
+
+/** Higher is better: shared interests dominate, then topic, country, wait time. */
 export function pairScore(a: Candidate, b: Candidate, ctx: PairingContext): number {
-  return interestOverlap(a, b) * 1000 - (waitedMs(a, ctx) + waitedMs(b, ctx)) / 1000;
+  return (
+    interestOverlap(a, b) * 1000 +
+    (sharesTopic(a, b) ? 400 : 0) +
+    (sharesCountry(a, b) ? 200 : 0) -
+    (waitedMs(a, ctx) + waitedMs(b, ctx)) / 1000
+  );
 }
 
 /** In-place Fisher–Yates shuffle; returns a new array. */
@@ -108,28 +194,29 @@ export function selectPairs(
     const a = order[i];
     if (!a || used.has(a.userId)) continue;
 
-    const compatible: Candidate[] = [];
+    const compatibleCandidates: Candidate[] = [];
     for (let j = 0; j < order.length; j++) {
       const b = order[j];
       if (!b || b.userId === a.userId || used.has(b.userId)) continue;
       if (ctx.isExcluded?.(a.userId, b.userId) || ctx.isExcluded?.(b.userId, a.userId)) continue;
-      if (!languageCompatible(a, b, ctx)) continue;
-      compatible.push(b);
+      if (!compatible(a, b, ctx)) continue;
+      compatibleCandidates.push(b);
     }
-    if (compatible.length === 0) continue;
+    if (compatibleCandidates.length === 0) continue;
 
     let partner: Candidate;
     if (ctx.rng) {
-      const weights = compatible.map((b) => {
-        // 1 + seconds waited + a strong nudge for shared interests.
+      const weights = compatibleCandidates.map((b) => {
+        // 1 + seconds waited + a strong nudge for shared interests/filters.
         const base = 1 + waitedMs(b, ctx) / 1000;
-        return base * (1 + interestOverlap(a, b) * 3);
+        const affinity = 1 + interestOverlap(a, b) * 3 + (sharesTopic(a, b) ? 2 : 0);
+        return base * affinity;
       });
-      partner = pickWeighted(compatible, weights, ctx.rng);
+      partner = pickWeighted(compatibleCandidates, weights, ctx.rng);
     } else {
-      partner = compatible[0]!;
+      partner = compatibleCandidates[0]!;
       let bestScore = -Infinity;
-      for (const b of compatible) {
+      for (const b of compatibleCandidates) {
         const score = pairScore(a, b, ctx);
         if (score > bestScore) {
           bestScore = score;

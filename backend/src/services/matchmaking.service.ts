@@ -83,6 +83,13 @@ export async function joinQueue(user: { id: string }, socketId: string, input: Q
     language: input.language,
     interests: input.interests,
     joinedAt: Date.now(),
+    gender: input.gender,
+    matchGender: input.matchGender,
+    country: input.country,
+    topic: input.topic,
+    age: input.age ?? null,
+    ageMin: input.ageMin,
+    ageMax: input.ageMax,
   };
   await redis
     .pipeline()

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, MessageSquareText, ShieldCheck, Sparkles, Video } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../components/ui/Button";
 import { AdSlot } from "../components/AdSlot";
 import { useAuthStore } from "../store/auth.store";
@@ -86,11 +86,63 @@ export default function Landing() {
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand/30 to-white/15">
                 <f.icon className="h-5 w-5 text-brand-light" />
               </div>
-              <h3 className="font-display text-base font-semibold text-white">{f.title}</h3>
+              <h2 className="font-display text-base font-semibold text-white">{f.title}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{f.text}</p>
             </motion.div>
           ))}
         </motion.div>
+
+        <motion.section variants={item} className="mt-14 w-full text-left">
+          <h2 className="font-display text-2xl font-semibold text-white">
+            What is Random Live?
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            Random Live pairs you with one other adult for a private video or text conversation,
+            usually in under ten seconds. There is no feed, no follower count and no profile page —
+            you read the rules, confirm you are 18 or older, optionally set a language, interest or
+            topic filter, and start talking. Video and audio travel directly between the two
+            browsers, so nothing is recorded on our side, and pressing Next ends the conversation
+            and finds someone new.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            The whole service is free and needs no account. If you want to know exactly how matching
+            works, how moderation is handled, or how to stay safe and keep a conversation going,
+            the guides below go into detail.
+          </p>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <Link to="/how-it-works" className="glass p-4 text-sm text-slate-300 transition-colors hover:text-white">
+              <span className="block font-medium text-white">How it works</span>
+              Matching, peer-to-peer video and moderation, explained.
+            </Link>
+            <Link to="/guides/random-video-chat-safety" className="glass p-4 text-sm text-slate-300 transition-colors hover:text-white">
+              <span className="block font-medium text-white">Safety checklist</span>
+              What to share, what to refuse, when to report.
+            </Link>
+            <Link to="/guides/icebreaker-questions" className="glass p-4 text-sm text-slate-300 transition-colors hover:text-white">
+              <span className="block font-medium text-white">Icebreakers</span>
+              62 questions that get a conversation started.
+            </Link>
+          </div>
+
+          <p className="mt-4 text-xs text-slate-500">
+            <Link to="/guides" className="underline decoration-white/20 underline-offset-4 hover:text-slate-300">
+              Browse all guides
+            </Link>
+            {' · '}
+            <Link to="/privacy" className="underline decoration-white/20 underline-offset-4 hover:text-slate-300">
+              Privacy
+            </Link>
+            {' · '}
+            <Link to="/terms" className="underline decoration-white/20 underline-offset-4 hover:text-slate-300">
+              Terms
+            </Link>
+            {' · '}
+            <Link to="/contact" className="underline decoration-white/20 underline-offset-4 hover:text-slate-300">
+              Contact
+            </Link>
+          </p>
+        </motion.section>
 
         <motion.div variants={item} className="mt-12 w-full">
           <AdSlot placement="landing" format="horizontal" style={{ minHeight: 90 }} />

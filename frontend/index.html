@@ -20,11 +20,33 @@
     <meta name="google-adsense-account" content="ca-pub-4371881667479894">
     
     <meta name="theme-color" content="#000000" />
+    <meta name="application-name" content="Random Live" />
     <meta
       name="description"
-      content="Random Live — meet people, talk, connect. Random live video & text chats, matched in seconds. 18+."
+      content="Free one-to-one random video and text chat with strangers. No signup, matched in seconds, peer-to-peer video. 18+."
     />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://random-live.vercel.app/" />
+
+    <!-- Open Graph / Twitter. Per-route values are refreshed by src/seo/routeMeta.ts. -->
+    <meta property="og:site_name" content="Random Live" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://random-live.vercel.app/" />
+    <meta property="og:title" content="Free Random Video Chat with Strangers | Random Live" />
+    <meta
+      property="og:description"
+      content="Start a one-to-one random video chat with strangers in your browser. Free, no signup, matched in seconds. 18+."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Free Random Video Chat with Strangers | Random Live" />
+    <meta
+      name="twitter:description"
+      content="Start a one-to-one random video chat with strangers in your browser. Free, no signup, matched in seconds. 18+."
+    />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,6 +54,41 @@
       rel="stylesheet"
     />
     <title>Random Live — Meet people. Talk. Connect.</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://random-live.vercel.app/#website",
+            "url": "https://random-live.vercel.app/",
+            "name": "Random Live",
+            "description": "Free one-to-one random video and text chat with strangers. No signup, matched in seconds. 18+.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://random-live.vercel.app/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://random-live.vercel.app/#organization",
+            "name": "Random Live",
+            "url": "https://random-live.vercel.app/",
+            "logo": "https://random-live.vercel.app/favicon.svg"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Random Live",
+            "url": "https://random-live.vercel.app/",
+            "applicationCategory": "CommunicationApplication",
+            "operatingSystem": "Web",
+            "browserRequirements": "Requires JavaScript and a WebRTC-capable browser",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "description": "Random one-to-one video and text chat with strangers, matched in seconds."
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -7,6 +7,8 @@
  * on mobile.
  */
 
+import { findArticle } from "../content/articles";
+
 const BASE_URL = "https://random-live.vercel.app";
 
 interface RouteMeta {
@@ -54,10 +56,43 @@ const ROUTES: Record<string, RouteMeta> = {
     title: "Live Video Chat | Random Live",
     description: "You are in a live random chat on Random Live. Skip, mute or end at any time.",
   },
+  "/how-it-works": {
+    title: "How Random Live Works — Matching, Video & Moderation",
+    description:
+      "How matching, peer-to-peer video, filters, reporting and moderation work on Random Live, explained in plain English.",
+  },
+  "/guides": {
+    title: "Random Chat Guides — Safety, Icebreakers & Language Practice",
+    description:
+      "Practical guides for one-to-one random video chat: staying safe, icebreaker questions, etiquette and language practice.",
+  },
+  "/privacy": {
+    title: "Privacy Policy | Random Live",
+    description:
+      "What Random Live stores, what it never records, how cookies and advertising work, and how to have your data removed.",
+  },
+  "/terms": {
+    title: "Terms of Use | Random Live",
+    description:
+      "The rules for using Random Live: age requirement, acceptable behaviour, moderation and the limits of the service.",
+  },
+  "/contact": {
+    title: "Contact & Report a Problem | Random Live",
+    description:
+      "How to reach the Random Live team about a bug, a safety report, a privacy request or an advertising question.",
+  },
 };
 
-// Routes that should not be indexed (in-call and in-flow views).
-const NOINDEX_ROUTES = new Set(["/live", "/matchmaking", "/permissions", "/preferences"]);
+// Routes that should not be indexed: in-call and in-flow views, plus /guest,
+// which redirects any visitor who has not accepted the rules to /safety (a
+// crawler always is), so indexing it only produces a "page with redirect".
+const NOINDEX_ROUTES = new Set([
+  "/live",
+  "/matchmaking",
+  "/permissions",
+  "/preferences",
+  "/guest",
+]);
 
 function setMeta(attr: "name" | "property", key: string, content: string): void {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -79,12 +114,21 @@ function setCanonical(href: string): void {
   link.href = href;
 }
 
-export function applyRouteSeo(pathname: string): void {
-  const meta = ROUTES[pathname] ?? DEFAULT_META;
+export function applyRouteSeo(rawPathname: string): void {
+  // `/safety/` and `/safety` are the same page: one canonical, one meta entry.
+  const pathname =
+    rawPathname.length > 1 ? rawPathname.replace(/\/+$/, "") : rawPathname;
+  // Guide articles are looked up from the content module so each one gets its
+  // own title/description without duplicating the list here.
+  const article = ROUTES[pathname] ? undefined : findArticle(pathname);
+  const meta: RouteMeta = ROUTES[pathname] ??
+    (article ? { title: article.title, description: article.description } : DEFAULT_META);
   const url = `${BASE_URL}${pathname === "/" ? "/" : pathname}`;
 
   document.title = meta.title;
   setMeta("name", "description", meta.description);
+  setMeta("property", "og:site_name", "Random Live");
+  setMeta("property", "og:locale", "en_US");
   setMeta("property", "og:title", meta.title);
   setMeta("property", "og:description", meta.description);
   setMeta("property", "og:type", "website");

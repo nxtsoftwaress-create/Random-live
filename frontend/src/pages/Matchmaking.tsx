@@ -2,12 +2,11 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { Button } from "../components/ui/Button";
-import { AdSlot } from "../components/AdSlot";
 import { useSocket } from "../hooks/useSocket";
 import { useMatchmaking } from "../hooks/useMatchmaking";
-import { useSettingsStore } from "../store/settings.store";
+import { buildQueuePayload, useSettingsStore } from "../store/settings.store";
 import { useRoomStore } from "../store/room.store";
-import { LANGUAGES } from "../utils/constants";
+import { COUNTRIES, LANGUAGES, MATCH_GENDERS, TOPICS } from "../utils/constants";
 
 const phrases = [
   "Looking for someone interesting…",
@@ -20,7 +19,18 @@ const phrases = [
 export default function Matchmaking() {
   const socket = useSocket();
   const { cancel } = useMatchmaking(socket);
-  const { mode, language, interests } = useSettingsStore();
+  const {
+    mode,
+    language,
+    interests,
+    gender,
+    matchGender,
+    country,
+    topic,
+    age,
+    ageMin,
+    ageMax,
+  } = useSettingsStore();
   const phase = useRoomStore((s) => s.phase);
 
   const [elapsed, setElapsed] = useState(0);
@@ -30,9 +40,9 @@ export default function Matchmaking() {
   useEffect(() => {
     if (!socket) return;
     useRoomStore.getState().setPhase("searching");
-    socket.emit("queue_join", { mode, language, interests });
+    socket.emit("queue_join", buildQueuePayload());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [socket, mode, language, interests]);
+  }, [socket, mode, language, interests, gender, matchGender, country, topic, age, ageMin, ageMax]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setElapsed((e) => e + 1), 1000);
@@ -48,6 +58,9 @@ export default function Matchmaking() {
 
   const languageLabel =
     LANGUAGES.find((l) => l.value === language)?.label.replace(" language", "") ?? language;
+  const countryLabel = COUNTRIES.find((c) => c.value === country)?.label ?? country;
+  const topicLabel = TOPICS.find((t) => t.value === topic)?.label ?? topic;
+  const genderLabel = MATCH_GENDERS.find((g) => g.value === matchGender)?.label ?? matchGender;
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-6 py-10">
@@ -82,6 +95,20 @@ export default function Matchmaking() {
             {mode === "video" ? "Video chat" : "Text chat"}
           </span>
           <span className="glass rounded-full px-3 py-1.5 text-slate-300">{languageLabel}</span>
+          {matchGender !== "any" && (
+            <span className="glass rounded-full px-3 py-1.5 text-slate-300">{genderLabel}</span>
+          )}
+          {(ageMin > 18 || ageMax < 99) && (
+            <span className="glass rounded-full px-3 py-1.5 text-slate-300">
+              Ages {ageMin}–{ageMax}
+            </span>
+          )}
+          {country !== "any" && (
+            <span className="glass rounded-full px-3 py-1.5 text-slate-300">{countryLabel}</span>
+          )}
+          {topic !== "any" && (
+            <span className="glass rounded-full px-3 py-1.5 text-slate-300">{topicLabel}</span>
+          )}
           {interests.map((tag) => (
             <span
               key={tag}
@@ -97,12 +124,8 @@ export default function Matchmaking() {
           {String(elapsed % 60).padStart(2, "0")}
         </p>
         <p className="mt-1 text-xs text-slate-600">
-          Language matching widens after 10 seconds so you're never stuck waiting.
+          Language and filters widen after 10 seconds so you're never stuck waiting.
         </p>
-
-        <div className="mt-8 w-full max-w-sm">
-          <AdSlot placement="matchmaking" format="rectangle" style={{ minHeight: 250 }} />
-        </div>
 
         <Button variant="ghost" onClick={cancel} className="mt-6">
           <X className="h-4 w-4" />

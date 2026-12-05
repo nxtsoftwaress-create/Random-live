@@ -3,6 +3,7 @@ import {
   selectPairs,
   languageCompatible,
   interestOverlap,
+  filtersCompatible,
   type Candidate,
   type PairingContext,
 } from "../src/services/matchmaking/pairing.js";
@@ -164,5 +165,58 @@ describe("languageCompatible / interestOverlap", () => {
     const b = candidate({ userId: "b", interests: ["music", "travel", "movies"] });
     expect(interestOverlap(a, b)).toBe(2);
     expect(interestOverlap(a, candidate({ userId: "c", interests: [] }))).toBe(0);
+  });
+});
+
+describe("optional filters", () => {
+  it("gender preference only matches a shared gender", () => {
+    const a = candidate({ userId: "a", matchGender: "female" });
+    const woman = candidate({ userId: "w", gender: "female" });
+    const man = candidate({ userId: "m", gender: "male" });
+    expect(filtersCompatible(a, woman)).toBe(true);
+    expect(filtersCompatible(a, man)).toBe(false);
+    expect(selectPairs([a, man], ctx({ now: NOW + 1 }))).toHaveLength(0);
+    expect(selectPairs([a, woman], ctx({ now: NOW + 1 }))).toHaveLength(1);
+  });
+
+  it("filters apply in both directions", () => {
+    const a = candidate({ userId: "a", matchGender: "male" });
+    const b = candidate({ userId: "b", gender: "female", matchGender: "female" });
+    expect(filtersCompatible(a, b)).toBe(false);
+  });
+
+  it("unknown values never block a match", () => {
+    const a = candidate({ userId: "a", matchGender: "female", country: "IN", topic: "gaming" });
+    const b = candidate({ userId: "b" });
+    expect(filtersCompatible(a, b)).toBe(true);
+  });
+
+  it("country and topic only match equal non-any values", () => {
+    const a = candidate({ userId: "a", country: "IN", topic: "gaming" });
+    const inIndia = candidate({ userId: "in", country: "IN", topic: "gaming" });
+    const inSpain = candidate({ userId: "es", country: "ES", topic: "gaming" });
+    const otherTopic = candidate({ userId: "t", country: "IN", topic: "music" });
+    expect(filtersCompatible(a, inIndia)).toBe(true);
+    expect(filtersCompatible(a, inSpain)).toBe(false);
+    expect(filtersCompatible(a, otherTopic)).toBe(false);
+  });
+
+  it("age range keeps out partners outside it, but passes unknown ages", () => {
+    const a = candidate({ userId: "a", ageMin: 25, ageMax: 30 });
+    expect(filtersCompatible(a, candidate({ userId: "b", age: 27 }))).toBe(true);
+    expect(filtersCompatible(a, candidate({ userId: "c", age: 19 }))).toBe(false);
+    expect(filtersCompatible(a, candidate({ userId: "d" }))).toBe(true);
+  });
+
+  it("relaxes filters once both waited past the widen window", () => {
+    const a = candidate({ userId: "a", matchGender: "female", country: "IN", joinedAt: NOW - 11_000 });
+    const b = candidate({ userId: "b", gender: "male", country: "ES", joinedAt: NOW - 11_000 });
+    expect(selectPairs([a, b], ctx({ now: NOW }))).toHaveLength(1);
+  });
+
+  it("keeps filters strict inside the widen window", () => {
+    const a = candidate({ userId: "a", matchGender: "female", joinedAt: NOW - 2_000 });
+    const b = candidate({ userId: "b", gender: "male", joinedAt: NOW - 2_000 });
+    expect(selectPairs([a, b], ctx({ now: NOW }))).toHaveLength(0);
   });
 });

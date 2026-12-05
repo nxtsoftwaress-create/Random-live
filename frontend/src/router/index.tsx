@@ -11,6 +11,8 @@ import Permissions from "../pages/Permissions";
 import Preferences from "../pages/Preferences";
 import Matchmaking from "../pages/Matchmaking";
 import LiveRoom from "../pages/LiveRoom";
+import ContentPage from "../pages/ContentPage";
+import Guides from "../pages/Guides";
 
 type Requirement = "agreed" | "auth" | "prefs" | "live";
 
@@ -34,6 +36,12 @@ export function AppRoutes() {
       <Route element={<AppLayout />}>
         <Route path="/" element={<Landing />} />
         <Route path="/safety" element={<SafetyGate />} />
+        <Route path="/how-it-works" element={<ContentPage slug="how-it-works" />} />
+        <Route path="/guides" element={<Guides />} />
+        <Route path="/guides/:slug" element={<ContentPage />} />
+        <Route path="/privacy" element={<ContentPage slug="privacy" />} />
+        <Route path="/terms" element={<ContentPage slug="terms" />} />
+        <Route path="/contact" element={<ContentPage slug="contact" />} />
         <Route
           path="/guest"
           element={
