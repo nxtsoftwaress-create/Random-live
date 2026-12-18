@@ -14,8 +14,9 @@ export default function Guides() {
           Getting more out of random chat
         </h1>
         <p className="mt-3 text-base leading-relaxed text-slate-300">
-          Practical writing on staying safe, keeping a conversation going, and practising a
-          language with strangers. Everything here is written for one-to-one random chat, not
+          Practical writing on staying safe, avoiding scams, making friends, keeping a
+          conversation going, practising a language with strangers, and fixing camera or
+          microphone problems. Everything here is written for one-to-one random chat, not
           generic social media advice.
         </p>
 

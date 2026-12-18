@@ -484,6 +484,401 @@ export const ARTICLES: Article[] = [
   },
 
   {
+    slug: "guides/making-friends-online-safely",
+    kind: "guide",
+    title: "Making Friends Online as an Adult — Safely, Without Oversharing",
+    heading: "Making friends online as an adult, without oversharing",
+    description:
+      "How adults actually turn random chats into real friendships: pacing trust, moving to other apps safely, spotting one-sided connections, and keeping boundaries that hold.",
+    updated: "2026-12-19",
+    intro:
+      "Adult friendship is harder than it used to be. Work is remote, school friends have scattered, and most social apps are built around broadcasting rather than talking. One-to-one random chat is one of the few places left where you simply meet a stranger and talk — which is why people do make genuine friends there. This guide is about doing that well: how a five-minute conversation becomes a friendship, and how to pace trust so that getting closer never means getting exposed.",
+    sections: [
+      {
+        heading: "Why random chat works for friendship (and where it does not)",
+        paragraphs: [
+          "Random matching removes the two things that make adult friendship awkward: there is no audience, and there is no history. You are not performing for followers or worrying about mutual friends, so people tend to be more honest in the first five minutes than they would be at a party. The flip side is that there is also no shared context to fall back on. If the conversation stalls, there is no group activity to carry it, and either person can leave with one click.",
+          "That combination means random chat is excellent for discovering whether you click with someone, and poor at doing the slow work of friendship by itself. Treat it as an introduction service you run for yourself: meet widely, notice who you genuinely enjoy, and then deliberately build the friendship somewhere with continuity — a regular call, a shared game, a language exchange, a hobby group.",
+        ],
+      },
+      {
+        heading: "The first conversation: aim for a second one",
+        paragraphs: [
+          "The goal of a first chat is not to exchange life stories. It is to find out whether talking to this person is easy, and to leave a thread you can pick up next time. Ask about something specific and current — what they are working on, learning, watching or cooking this week — rather than trading biographies. Specific answers give you something to remember and ask about later, which is most of what early friendship is made of.",
+          "Notice how the conversation feels, not just what is said. A good sign is balanced curiosity: they ask you things back, they remember what you said ten minutes ago, and silence does not feel like a test. A bad sign is intensity — someone who declares you their best friend, soulmate or business partner within one call is not being friendly, they are skipping steps, and skipping steps is how manipulation usually starts.",
+        ],
+        bullets: [
+          "Share opinions and stories before facts: what you enjoy, not where you live.",
+          "Use a first name or nickname until you have talked several times.",
+          "End while it is going well and say you would like to talk again — that is a compliment, not a rejection.",
+          "If someone pushes for personal details early, treat the push itself as the answer about them.",
+        ],
+      },
+      {
+        heading: "Moving to another app without losing the safety net",
+        paragraphs: [
+          "At some point a real friendship needs a way to continue, and random chat deliberately has no accounts or friend lists. Moving to another platform is normal — but it is also the moment most scams and most boundary problems begin, because you leave moderation, reporting and blocking behind. The rule that keeps you safe is simple: move slowly, and move to a place where you control what is visible.",
+          "Prefer a platform where you can use a username instead of your phone number, keep your profile private, and block without the other person being notified. Share that handle only after a few good conversations on different days — not in the first call, however well it went. Someone who is genuinely interested in friendship will happily talk again tomorrow; someone running a script needs you off the moderated platform today.",
+          "Keep early contact on that one platform. Do not hand over your email, your main social accounts, your workplace or your location in the same week. Each of those is a separate door, and you get to open them one at a time, weeks apart, as trust is actually earned.",
+        ],
+      },
+      {
+        heading: "Building the friendship on purpose",
+        paragraphs: [
+          "Friendships that survive are built on rhythm, not intensity. A short call at a regular time — Sunday coffee, a weekly language swap, watching the same series and comparing notes — does more than one marathon conversation followed by silence. Suggest something concrete and low-pressure, and notice whether they show up. Reliability in small things is the best predictor of reliability in big ones.",
+          "Give the friendship a shared activity as well as conversation. Playing a game together, practising a language, cooking the same recipe on a call or working through a course gives you things to talk about when life is quiet, and it shows you how someone behaves when they are losing, learning or bored — information pure chat never gives you.",
+          "Expect asymmetry at times and do not panic about it. Adult lives get busy; a friend who replies slowly for two weeks is usually just busy. What matters is the pattern over months: do they come back, do they ask about your life too, and do you feel better or worse after talking to them?",
+        ],
+      },
+      {
+        heading: "Boundaries that protect the friendship",
+        paragraphs: [
+          "Clear boundaries are not the opposite of closeness; they are what makes closeness sustainable. Decide in advance what you do not do with online friends — lend money, share intimate photos, keep secrets from everyone else in your life, be available at 3 a.m. every night — and hold those lines kindly and consistently. A real friend may be disappointed by a boundary, but they will respect it. Someone who punishes you for one is telling you who they are.",
+          "Money deserves its own rule: never lend, invest, receive or forward money for someone you met online, however convincing the story. This single rule prevents almost every financial scam that grows out of online friendship, including the long, patient ones that take months to set up.",
+          "Finally, keep your offline life in the loop. Mention your online friends to people you know in person, the way you would mention any friend. Secrecy is the environment manipulation needs; a friendship that can survive daylight usually deserves to.",
+        ],
+      },
+      {
+        heading: "When to walk away",
+        paragraphs: [
+          "End a connection that consistently leaves you anxious, guilty or drained; that punishes boundaries; that asks for money, secrecy or images; or that only appears when it wants something. You do not need proof of bad intent — a pattern that makes your life smaller is reason enough. Block, report if rules were broken, and do not negotiate with someone who has shown you they will not respect a no.",
+          "Walking away from a bad connection is not a failure of online friendship. It is the skill that makes the good ones possible: meet widely, trust slowly, and invest in the people who earn it.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "How long should I wait before sharing a social media handle?",
+        a: "Several good conversations on different days is a sensible minimum. Prefer a username-based platform with a private profile over your phone number or main account, and keep other details back until trust is established over weeks, not hours.",
+      },
+      {
+        q: "Is it normal to feel close to someone quickly online?",
+        a: "Yes — talking without an audience can feel intimate fast. Enjoy it, but let your trust move slower than your feelings. Time and consistency are the evidence that closeness is mutual and safe.",
+      },
+      {
+        q: "What if they ask to meet in person?",
+        a: "Only after a long, consistent online friendship, in a public place, telling someone you trust where you will be and when you expect to be back. There is no deadline by which an online friendship must become an offline one.",
+      },
+    ],
+  },
+
+  {
+    slug: "guides/avoiding-scams-in-random-chat",
+    kind: "guide",
+    title: "Avoiding Scams in Random Chat: Scripts, Red Flags & Recovery",
+    heading: "Avoiding scams in random chat: scripts, red flags and recovery",
+    description:
+      "The exact scam scripts used in random video and text chat — crypto pitches, recording threats, romance and job scams — how to recognise each in the first minute, and what to do if you already fell for one.",
+    updated: "2026-12-19",
+    intro:
+      "Scammers use random chat for the same reason everyone else does: it puts them face to face with a stranger in seconds, with no account history to check. The good news is that scams are scripts, not improvisation. Once you know the handful of scripts in circulation, you can recognise one in the first minute — usually before any harm is done. This guide walks through each script, the moment it gives itself away, and what to do if you are already partway into one.",
+    sections: [
+      {
+        heading: "The one rule that defeats almost every scam",
+        paragraphs: [
+          "Nearly every scam in random chat needs the same two things from you: move to another app, and eventually move money or information. So the master rule is this: never send, receive, invest or forward money for someone you met in random chat, and never share codes, passwords or financial details with them. No exceptions for emergencies, romance, business opportunities or apparent officialdom. A legitimate person will never need a stranger from a chat app to move money for them.",
+          "The second rule is about pace. Scams run on urgency — an opportunity closing, a relative in trouble, a threat with a deadline. Urgency is manufactured to stop you thinking and to stop you asking anyone else. Whenever a conversation suddenly becomes urgent, slow it down deliberately: end the call, sleep on it, and describe it out loud to someone you trust. Scripts collapse under daylight.",
+        ],
+      },
+      {
+        heading: "Script 1: the crypto or investment mentor",
+        paragraphs: [
+          "This is currently the most common script. A friendly, attractive or successful-seeming stranger chats normally for a while, then mentions — casually, as if it just came up — that they trade crypto, forex or stocks, often guided by a relative, a teacher or an insider. They show screenshots of profits. They offer to teach you, for free, because they like you. The platform they guide you to is fake: deposits go in, the balance appears to grow, small withdrawals may even work, and then a larger deposit is trapped behind invented taxes and fees.",
+          "The giveaway is the pivot: a stranger who met you minutes ago steering the conversation to money. Real investors do not recruit strangers on chat apps, guaranteed returns do not exist, and screenshots prove nothing. End the call the moment investing comes up, however likeable the person seemed — likeability is the product being sold.",
+        ],
+      },
+      {
+        heading: "Script 2: the recording threat",
+        paragraphs: [
+          "A stranger encourages you to do something embarrassing or intimate on camera, then claims to have recorded you and demands payment to delete it, sometimes naming your social accounts if you shared them. In the overwhelming majority of cases there is no usable recording, or none at all — the business model is panic, and paying marks you as someone who pays, which usually leads to larger demands rather than deletion.",
+          "Do not pay. Do not negotiate. End the call, block, report the session, and screenshot any messages before blocking on other platforms. If images of you are actually posted anywhere, report them to that platform as non-consensual imagery — major platforms remove them — and report the extortion to your local police. You will not be in trouble for having been targeted.",
+        ],
+      },
+      {
+        heading: "Script 3: romance that moves too fast",
+        paragraphs: [
+          "Romance scripts borrow the language of connection: intense flattery, constant messaging, a future described in detail within days. The person is often supposedly working abroad, in the military, on an oil rig or otherwise unable to video call normally — yet somehow met you on a video chat. Sooner or later comes the emergency: a customs fee, a medical bill, a ticket home, a frozen account that only you can unfreeze.",
+          "The giveaway is speed plus circumstance: deep feelings in days, from someone whose life conveniently prevents verification and eventually requires money. Slow everything down. A real person can wait; a script cannot, because it is being run on many people at once.",
+        ],
+      },
+      {
+        heading: "Script 4: jobs, tasks and easy money",
+        paragraphs: [
+          "A stranger offers remote work: liking videos, rating products, processing payments, reshipping parcels, or testing a payment system by receiving and forwarding funds. The early tasks may even pay small amounts to build trust. Then you are asked to deposit your own money to unlock earnings, or you discover the money passing through your account was stolen and you are now part of laundering it.",
+          "Legitimate employers do not recruit on random chat, never ask you to pay to work, and never route company money through a new hire's personal account. If a job requires your bank account before it requires your skills, it is not a job.",
+        ],
+      },
+      {
+        heading: "Script 5: links, codes and account theft",
+        paragraphs: [
+          "Some scripts skip money and go straight for your accounts. A stranger sends a link to a profile, a photo album, a game or a verification page that asks you to log in — the page is a copy, and your password goes to them. Others ask you to read out a code that just arrived by text, claiming it proves you are real; that code is actually resetting your password or approving a payment.",
+          "Never log in through a link a stranger sent, and never read out or forward a one-time code to anyone, for any reason. No legitimate service, and certainly no stranger, ever needs your code. If you clicked and entered details, change that password immediately from the real site, turn on two-factor authentication, and check for unfamiliar sessions.",
+        ],
+      },
+      {
+        heading: "If you already fell for one",
+        paragraphs: [
+          "Act in this order. First, stop all contact: block everywhere and do not explain yourself. Second, protect money: call your bank, explain exactly what happened, and ask about reversing payments and flagging the account — speed genuinely matters here. Third, protect accounts: change passwords you may have exposed, starting with email, and enable two-factor authentication. Fourth, preserve evidence: screenshots, usernames, wallet addresses, transaction IDs and timestamps, stored somewhere safe.",
+          "Then report: to the platform where contact continued, to your local police or national fraud reporting service, and here, so the session can be reviewed. Finally, tell someone. Shame is the scammer's last tool — it keeps victims silent and lets the same script run on the next person. Being targeted says nothing about your intelligence; these scripts are professionally built to work on careful people.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "They showed me ID and video-called me. Can it still be a scam?",
+        a: "Yes. IDs are forged or stolen, and video can be recorded, filtered or performed by someone hired for the purpose. Verification that matters is time, consistency and never being asked for money or codes.",
+      },
+      {
+        q: "I only lost a small amount. Is it worth reporting?",
+        a: "Yes. Reports connect cases, help banks spot patterns, and sometimes recover funds. Small test payments are also how scripts identify people to target again, so block and report even then.",
+      },
+      {
+        q: "What should I do when a conversation turns to money?",
+        a: "End it. You do not owe an explanation or a polite exit to a script. Press Next, and report the session if a pitch was made, so moderation can act on it.",
+      },
+    ],
+  },
+
+  {
+    slug: "guides/language-practice-video-chat",
+    kind: "guide",
+    title: "Language Practice on Video Chat: A Complete Method",
+    heading: "Language practice on video chat: a complete method",
+    description:
+      "Turn random video chat into serious language practice: setting up exchanges, structuring a 30-minute session, correcting each other kindly, building vocabulary, and staying safe while you learn.",
+    updated: "2026-12-19",
+    intro:
+      "Apps teach you words; people teach you a language. Random video chat is one of the fastest ways to get real speaking practice, because it supplies the one thing courses cannot: a native speaker, right now, who will react to what you actually say. Used casually it is fun. Used with a method, it is how people become genuinely conversational. Here is the method — how to find partners, structure a session, handle correction, and turn random chats into steady progress.",
+    sections: [
+      {
+        heading: "Set up the match for learning, not luck",
+        paragraphs: [
+          "Start by choosing your target language in the filters and, if the option exists, a language-exchange or learning topic. Say what you are doing in the first ten seconds: “I am learning Spanish, I am about A2, can we talk slowly?” That one sentence changes the conversation — the other person slows down, simplifies, and stops apologising for your mistakes. Most people are flattered that you are learning their language and happy to help, especially if you offer the same in return.",
+          "Expect to press Next several times before finding someone who wants to practise. That is normal and not rejection: many people are there for general chat. Treat each short call as a free warm-up rep — your opening sentence gets smoother every time you say it.",
+        ],
+      },
+      {
+        heading: "The 30-minute exchange structure",
+        paragraphs: [
+          "The fairest and most effective format is a timed exchange: half the session in each language. Agree it up front — “15 minutes Spanish, then 15 minutes English?” — and actually switch when the timer ends, even mid-story. Without a timer, the stronger shared language always wins, and the person who needs practice most gets the least.",
+          "Within your half, drive the conversation with prepared material. Bring three things: a short story about your week, five questions you want to ask, and a list of words you learned recently that you want to use out loud. Prepared material is the difference between practising and merely surviving — you choose the vocabulary and grammar you are stretching, instead of only reacting.",
+        ],
+        bullets: [
+          "Minutes 0–2: agree languages, levels and the switch time.",
+          "First half: your target language — your story, your questions, your new words.",
+          "Switch on the timer, even if it feels abrupt; fairness keeps partners coming back.",
+          "Second half: their target language — be the patient native speaker you want to meet.",
+          "Last two minutes: exchange corrections and agree whether to talk again.",
+        ],
+      },
+      {
+        heading: "Correction without killing the conversation",
+        paragraphs: [
+          "Constant interruption destroys fluency and confidence; no correction at all fossilises mistakes. The middle path is delayed correction: ask your partner to note your errors — or simply remember the worst two or three — and share them at the end of your half. For errors that block meaning, a quick recast works best: they repeat your sentence back correctly as a natural reply, and you repeat the corrected version once and move on.",
+          "Be specific about what you want. “Correct my verb endings, ignore my accent” gives your partner a job they can actually do. And return the favour at the same standard: correct them the way you asked to be corrected, kindly and briefly.",
+        ],
+      },
+      {
+        heading: "Build vocabulary from real conversations",
+        paragraphs: [
+          "Keep a notebook or notes app open during calls. When you reach for a word and cannot find it, that gap is gold: ask, write the word down with the sentence you needed it in, and use it again before the call ends. Words learned at the moment of need stick far better than words from a list, because your brain has already built the slot for them.",
+          "After the call, spend five minutes reviewing: read your new words aloud, write one sentence with each, and add them to whatever flashcard system you use. Five minutes of review doubles the value of a thirty-minute call. Before the next session, glance at the list and plan to use three of the words again — recycling is what moves vocabulary from recognition into speech.",
+        ],
+      },
+      {
+        heading: "Levels, plateaus and what to practise when",
+        paragraphs: [
+          "Beginners (A1–A2) should optimise for volume and courage: short calls, memorised openers, present tense, everyday topics. Your goal is to stop translating in your head. Intermediate learners (B1–B2) should optimise for range: past and future stories, opinions with reasons, hypotheticals, and the connectors — however, although, on the other hand — that make speech sound adult. Advanced learners (C1+) should optimise for precision: idiom, register, humour, and discussing abstract topics like work, politics and culture without simplifying.",
+          "Plateaus usually mean your conversations have become comfortable. Deliberately choose harder topics, ask partners to speak at natural speed, or ban your fallback language for the whole half. Discomfort, in small doses, is the curriculum.",
+        ],
+      },
+      {
+        heading: "Finding regular partners — safely",
+        paragraphs: [
+          "A regular partner who knows your level and your life is worth ten strangers, because conversation builds on itself. When a session goes well, suggest a regular time and, if you both want continuity, exchange a username on a platform where you control your visibility — after a few sessions, not the first. Keep the same safety rules as any online friendship: no money, no codes, no personal details rushed, and boundaries respected on both sides.",
+          "Keep meeting new people too, even with regulars in place. Different regions, ages and speaking styles are exactly the variety that makes you robust in the real world, where nobody speaks like your practice partner.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "I am too shy to speak. Where do I start?",
+        a: "Start with text chat in your target language, then short video calls with a memorised opener. Shyness fades with reps, and strangers you will never meet again are the lowest-stakes audience that exists.",
+      },
+      {
+        q: "How often should I practise to see progress?",
+        a: "Three 30-minute exchanges a week, with five minutes of vocabulary review after each, will move most learners noticeably in two to three months. Consistency beats occasional marathon sessions.",
+      },
+      {
+        q: "What if my partner only wants to speak my language?",
+        a: "Politely insist on the timer once. If they will not switch, thank them and find another partner — an exchange that only flows one way is free tutoring, and it will not last.",
+      },
+    ],
+  },
+
+  {
+    slug: "guides/conversation-topics-by-interest",
+    kind: "guide",
+    title: "Conversation Topics by Interest: What to Talk About on Random Chat",
+    heading: "Conversation topics by interest: what to talk about",
+    description:
+      "Deep conversation topics organised by interest — music, film, sport, food, travel, gaming, books and work — with follow-up questions that keep a random chat alive past the first minute.",
+    updated: "2026-12-19",
+    intro:
+      "“Where are you from?” buys you thirty seconds. What buys you thirty minutes is a shared interest explored properly — not just naming favourites, but comparing, recommending, disagreeing and telling the stories behind them. This guide organises conversation topics by interest, with the follow-up questions that turn a topic into a conversation. Pick the section that fits the person in front of you, or use the interest filters to meet people who already share yours.",
+    sections: [
+      {
+        heading: "How to use a topic without interrogating",
+        paragraphs: [
+          "A topic works when it becomes an exchange, not a quiz. The pattern is: ask, answer your own question too, then follow the most interesting thread. If they mention a band, do not move to the next question on your list — ask how they found them, what they were doing when that album mattered, and what they would play you first. Specifics invite stories, and stories are what people remember.",
+          "Opinions are better fuel than facts. “What is the best film you have seen this year, and what did everyone else get wrong about it?” will outlast “Do you like films?” every time. Disagree warmly when you do — a friendly argument about the greatest striker or the correct way to make tea is a conversation, not a conflict.",
+        ],
+      },
+      {
+        heading: "Music",
+        paragraphs: [
+          "Music is the fastest route to someone's inner life. Beyond favourite artists, ask: what song is on repeat right now, what did you listen to as a teenager that you would defend in public, what concert changed how you hear a band, and what music does your city or country make that the rest of the world misses? Swap one recommendation each and actually describe why — the describing is the conversation.",
+          "A reliable deepener: “What song would play over the credits of your life so far?” It sounds playful and reliably produces a real answer.",
+        ],
+      },
+      {
+        heading: "Film and television",
+        paragraphs: [
+          "Ask what they have watched recently that surprised them, which beloved classic they secretly find boring, and what they rewatch when they are ill or homesick. Compare how films from their country portray everyday life versus how the rest of the world imagines it. Trade one recommendation with a rule attached: no spoilers, and report back next time — which quietly creates a reason for a next time.",
+        ],
+      },
+      {
+        heading: "Sport",
+        paragraphs: [
+          "Sport gives you loyalty, ritual and argument in one package. Which team, and why that team — family, city, or one unforgettable match? What is the best sporting moment they witnessed live? Which sport do they respect but cannot watch, and which do they watch but cannot explain? If you support rivals, lean into it kindly; sporting disagreement is one of the safest forms of debate there is.",
+        ],
+      },
+      {
+        heading: "Food and cooking",
+        paragraphs: [
+          "Everyone eats, and everyone has opinions. Ask what dish tastes like home, what they cook when they want to impress someone, what ingredient they would ban forever, and what their city does better than anywhere else. Describe a meal from your own culture properly — ingredients, occasion, who cooks it — and ask them to do the same. Food talk crosses every language barrier, especially with hand gestures.",
+        ],
+      },
+      {
+        heading: "Travel and places",
+        paragraphs: [
+          "Skip the bucket-list exchange and ask for stories: the trip that went wrong in the best way, the place that did not match its reputation, the small town nobody visits that they would defend. Ask what a visitor always gets wrong about their home, and where they would take you in their city with one free afternoon and no money. You will learn more about a place in five minutes of that than in an hour of landmarks.",
+        ],
+      },
+      {
+        heading: "Gaming, books and making things",
+        paragraphs: [
+          "For gamers: what are you playing, what game do you return to every year, and what game would you erase from memory to experience again? For readers: the book you press into people's hands, the author you outgrew, fiction or non-fiction when life is stressful? For makers — coders, artists, musicians, builders — ask what they are working on right now and what part is defeating them. People light up when asked about a project in progress, and you get to watch someone think.",
+        ],
+      },
+      {
+        heading: "Work, study and the future",
+        paragraphs: [
+          "Handled lightly, work is a rich topic: what does a good day in your job actually look like, what skill are you trying to build this year, what would you do if money were boring and solved? Students can compare how education works in their countries, which is endlessly surprising. Keep it curious rather than evaluative — you are exploring a life, not reviewing a CV — and never press for an employer name, salary or anything identifying.",
+        ],
+      },
+      {
+        heading: "When the topic runs dry",
+        paragraphs: [
+          "Every conversation has a natural end, and recognising it is a skill, not a failure. If answers get shorter and energy drops, either change register — from facts to a story, from light to a slightly deeper question — or close warmly: “I enjoyed this, I am going to head off.” A good ending leaves both people glad they met, which is the whole point. Then press Next and start again; the next stranger has a whole different set of interests to explore.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "How do I find people who share my interests?",
+        a: "Use the interest and topic filters before you search. Matching favours people whose interests overlap with yours, so a minute spent choosing tags saves several mismatched calls.",
+      },
+      {
+        q: "What topics should I avoid with strangers?",
+        a: "Anything that requires personal details to answer, and anything you would not discuss in a public place. Politics and religion can work between willing adults, but read the room and drop them the moment the other person is not enjoying it.",
+      },
+    ],
+  },
+
+  {
+    slug: "guides/camera-and-microphone-troubleshooting",
+    kind: "guide",
+    title: "Camera & Microphone Not Working? Video Chat Troubleshooting Guide",
+    heading: "Camera and microphone troubleshooting for video chat",
+    description:
+      "Fix the common video chat problems step by step: blocked permissions, black screen, echo, frozen video, no audio, and accessibility options including text chat and captions.",
+    updated: "2026-12-19",
+    intro:
+      "Most video chat problems are not broken hardware. They are a permission the browser remembered, another app holding the camera, or a network struggling with upload speed. This guide works through the failures in the order they actually occur, from the thirty-second fixes to the deeper ones, and finishes with accessibility options for people who cannot — or prefer not to — use voice and video at all.",
+    sections: [
+      {
+        heading: "First, the thirty-second checks",
+        paragraphs: [
+          "Before changing any settings, rule out the embarrassingly common causes. Is there a physical shutter or privacy cover over the camera? Is the microphone muted by a hardware switch or a function key — many laptops have one, often with a small light? Are you wearing headphones that the computer has not detected, so audio is going somewhere you cannot hear? And is another app — a meeting, a recording tool, another browser tab — already using the camera? Most browsers allow only one app at a time to hold it.",
+        ],
+        bullets: [
+          "Close other video apps and tabs, then reload the page.",
+          "Check for a camera cover, shutter or mute light on the device.",
+          "Unplug and replug headsets; try without headphones to isolate the problem.",
+          "Try the site's camera and microphone check page before entering a call.",
+        ],
+      },
+      {
+        heading: "“Permission denied” and the browser remembering no",
+        paragraphs: [
+          "When a site asks for camera and microphone access and you click Block — even by accident, even months ago — the browser remembers and will not ask again. The fix is in the address bar: click the padlock or tune icon next to the site address, find Camera and Microphone in the site settings, and set both to Allow. Then reload the page. On a phone, the same control lives in the browser's site settings, and sometimes also in the operating system's app permissions for the browser itself — both layers must allow access.",
+          "If you share the computer, this is also how you revoke access afterwards: same menu, set to Block or Ask. Two clicks, and the site cannot use your devices until you allow it again.",
+        ],
+      },
+      {
+        heading: "Black screen, frozen picture or the wrong camera",
+        paragraphs: [
+          "A black preview with a working camera light usually means another application is holding the device, or the browser picked a virtual camera left behind by streaming or meeting software. In the browser's settings, under Privacy and security, then Site settings, then Camera, you can choose which camera the browser offers sites by default. Pick the real one, reload, and test again.",
+          "Frozen video with continuing audio is almost always bandwidth: your upload speed cannot sustain the picture. Move closer to the router, pause large uploads and cloud backups, close other streaming, or switch to a wired connection if you can. If the network cannot be improved, text chat uses almost no bandwidth and keeps the conversation alive while video recovers.",
+        ],
+      },
+      {
+        heading: "No audio, quiet audio and echo",
+        paragraphs: [
+          "If they cannot hear you, check in this order: the mute button in the call, the microphone the browser selected (same site-settings page as the camera), the input level in your operating system's sound settings, and whether a headset's inline mute switch is on. Speak and watch the level meter in system settings — if it does not move there, the problem is the device or its permissions, not the website.",
+          "Echo — hearing yourself through the other person's speakers — is fixed with headphones on either side. If you cannot use headphones, lowering speaker volume and moving the microphone further from the speakers helps. Persistent robotic or choppy audio is, like frozen video, usually upload bandwidth or a struggling Wi-Fi signal rather than a broken microphone.",
+        ],
+      },
+      {
+        heading: "Connection problems: spinning, failing to match, dropping",
+        paragraphs: [
+          "Video here connects directly between browsers, which is fast and private but sensitive to strict networks. Corporate, school and some mobile networks block direct connections; the service then falls back to a relay, which takes a few seconds longer to establish. If calls repeatedly fail to connect on one network but work on another, the network is the cause — try mobile data versus Wi-Fi, or disable a VPN, which frequently interferes with real-time connections.",
+          "Repeated drops mid-call point to an unstable connection rather than the site: watch whether other real-time apps struggle at the same moments. A wired connection, a router restart, or simply moving rooms fixes more of these than any setting.",
+        ],
+      },
+      {
+        heading: "Accessibility: chatting without voice or video",
+        paragraphs: [
+          "Text chat is a full mode here, not a fallback: you can meet people, use filters and hold complete conversations without a camera or microphone at all. That serves people who are deaf or hard of hearing, people with speech differences, people in shared or quiet spaces, and anyone who simply prefers typing. Choosing text is not a lesser experience and needs no explanation to the other person.",
+          "If you use a screen reader or keyboard navigation, the content pages — guides, safety rules, privacy and terms — are plain semantic HTML that works with assistive technology, and the chat interface keeps focus order predictable. Browser-level tools help too: live captions in some browsers can caption call audio, zoom works without breaking layout, and operating-system dictation can type your messages if a keyboard is difficult.",
+          "For low-vision users, increasing browser zoom to 150–200% keeps controls reachable; for motion sensitivity, the interface avoids autoplaying animation in content areas. If you hit an accessibility barrier we have not covered, tell us through the contact page — specific reports (“the report button is unreachable by keyboard on this screen”) are the ones we can act on fastest.",
+        ],
+      },
+      {
+        heading: "Still stuck? A clean-slate reset",
+        paragraphs: [
+          "If nothing above works, reset in this order: reload the page; restart the browser; try a private or incognito window (which rules out extensions — ad blockers and privacy tools occasionally break real-time connections); try a different browser; restart the device. Note which step changes anything, because that tells you where the fault lives. And remember you can always continue in text chat while you troubleshoot — the conversation does not have to wait for the camera.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "The site never asked for camera permission. Why?",
+        a: "Almost always because the browser remembered an earlier Block for this site. Open the site settings from the padlock icon in the address bar, set Camera and Microphone to Allow, and reload.",
+      },
+      {
+        q: "Can I chat with no camera at all?",
+        a: "Yes. Text chat needs no devices, and you can also join video chat with the camera off. Declining camera access never blocks you from using the service.",
+      },
+      {
+        q: "Why does video work on my phone but not my laptop?",
+        a: "Different permission layers and different networks. Check the laptop browser's site settings for camera and microphone, close other apps that might hold the camera, and test on the same network as the phone to separate device issues from network issues.",
+      },
+    ],
+  },
+
+  {
     slug: "privacy",
     kind: "legal",
     title: "Privacy Policy | Random Live",
