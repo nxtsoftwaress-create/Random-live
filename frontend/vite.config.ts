@@ -117,7 +117,7 @@ function guideIndexBody(): string {
     .join("");
   return [
     "<h1>Getting more out of random chat</h1>",
-    "<p>Practical guides on staying safe, keeping a conversation going, and practising a language with strangers in one-to-one random chat.</p>",
+    "<p>Practical guides on staying safe, avoiding scams, making friends, keeping a conversation going, practising a language with strangers, and fixing camera or microphone problems in one-to-one random chat.</p>",
     `<ul>${links}</ul>`,
     `<p><a href="${SITE_URL}/how-it-works">How Random Live works</a> · <a href="${SITE_URL}/safety">Safety and community rules</a></p>`,
   ].join("\n");

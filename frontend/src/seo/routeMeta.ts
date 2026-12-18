@@ -64,7 +64,7 @@ const ROUTES: Record<string, RouteMeta> = {
   "/guides": {
     title: "Random Chat Guides — Safety, Icebreakers & Language Practice",
     description:
-      "Practical guides for one-to-one random video chat: staying safe, icebreaker questions, etiquette and language practice.",
+      "Practical guides for one-to-one random video chat: safety, avoiding scams, making friends, icebreakers, etiquette, language practice and camera troubleshooting.",
   },
   "/privacy": {
     title: "Privacy Policy | Random Live",

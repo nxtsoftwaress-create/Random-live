@@ -35,7 +35,13 @@ export default function ContentPage({ slug }: { slug?: string }) {
   if (!article) return <Navigate to="/" replace />;
 
   const isGuide = article.slug.startsWith("guides/");
-  const related = GUIDES.filter((g) => g.slug !== article.slug).slice(0, 3);
+  // Rotate the related list by this article's position so every guide is
+  // linked from other guides, not just the first three in the list.
+  const guideIndex = GUIDES.findIndex((g) => g.slug === article.slug);
+  const related =
+    guideIndex >= 0
+      ? [1, 2, 3].map((offset) => GUIDES[(guideIndex + offset) % GUIDES.length])
+      : GUIDES.slice(0, 3);
 
   return (
     <div className="mx-auto w-full max-w-3xl px-6 py-10">
