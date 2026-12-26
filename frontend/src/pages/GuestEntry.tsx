@@ -16,7 +16,7 @@ export default function GuestEntry() {
     setLoading(true);
     try {
       const res = await createGuest();
-      useAuthStore.getState().setSession(res.user, res.accessToken, res.refreshToken);
+      useAuthStore.getState().setSession(res.user, res.accessToken, res.csrfToken);
       toast("success", `You'll appear as ${res.user.displayName}`);
       navigate("/permissions");
     } catch (err) {

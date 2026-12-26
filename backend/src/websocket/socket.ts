@@ -10,7 +10,9 @@ import {
   clearPresence,
   refreshPresence,
   hasLiveSockets,
+  liveSocketCount,
 } from "../services/presence.service.js";
+import { consumeRate } from "../services/rateLimit.service.js";
 import { leaveQueue } from "../services/matchmaking.service.js";
 import { endSession, getActiveRoomForUser } from "../services/session.service.js";
 import { registerMatchmakingHandlers } from "./matchmaking.socket.js";
@@ -46,10 +48,18 @@ export function createSocketServer(httpServer: http.Server): Server {
     path: "/socket.io",
     pingInterval: 20_000,
     pingTimeout: 25_000,
-    maxHttpBufferSize: 1e6, // 1 MB hard cap on any single frame
+    maxHttpBufferSize: 262_144, // 256 KB hard cap (SDP fits, chat is tiny)
   });
 
   setIo(io);
+
+  // Per-IP connection attempts: 60/min (CGNAT-safe, stops reconnect floods).
+  io.use((socket, next) => {
+    const ip = socket.handshake.address ?? "unknown";
+    consumeRate(`sockconn:${ip}`, 60, 60)
+      .then((r) => next(r.allowed ? undefined : new Error("rate_limited")))
+      .catch(() => next());
+  });
 
   // JWT handshake auth — sockets without a valid access token never connect.
   // A valid token whose user row is gone (in-memory restart/redeploy) is
@@ -80,6 +90,12 @@ export function createSocketServer(httpServer: http.Server): Server {
 
   io.on("connection", (socket) => {
     const user = socket.data.user;
+    // Max 5 concurrent sockets per user (tabs/devices), beyond that is abuse.
+    if (liveSocketCount(user.id) >= 5) {
+      socket.emit("socket_error", { code: "too_many_sessions", message: "Too many open sessions" });
+      socket.disconnect(true);
+      return;
+    }
     logger.debug({ userId: user.id, socketId: socket.id }, "socket connected");
     setPresence(user.id, socket.id).catch((err) =>
       logger.warn({ err, userId: user.id }, "presence set failed"),

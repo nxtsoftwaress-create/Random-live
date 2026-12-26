@@ -5,6 +5,7 @@ import { useAuthStore } from "../store/auth.store";
 /** Raw client (no interceptors) — used for the refresh call itself. */
 const raw = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "/api/v1",
+  withCredentials: true, // httpOnly refresh cookie must ride along
   // Generous: the first call of a visit may be waking a sleeping instance
   // (cold start 20–40s); keepAlive covers the common case, this covers the rest.
   timeout: 30_000,
@@ -13,7 +14,7 @@ const raw = axios.create({
 export interface TokenResponse {
   user: PublicUser;
   accessToken: string;
-  refreshToken: string;
+  csrfToken: string | null;
   expiresIn: number;
 }
 
@@ -32,9 +33,23 @@ export async function createGuest(): Promise<TokenResponse> {
   }
 }
 
-export async function refreshTokens(refreshToken: string): Promise<TokenResponse> {
-  const res = await raw.post<TokenResponse>("/auth/refresh", { refreshToken });
+/** Refresh via httpOnly cookie + CSRF double-submit header. No token in JS. */
+export async function refreshTokens(): Promise<TokenResponse> {
+  let csrf = useAuthStore.getState().csrfToken;
+  if (!csrf) {
+    const res = await raw.get<{ csrfToken: string }>("/auth/csrf");
+    csrf = res.data.csrfToken;
+  }
+  const res = await raw.post<TokenResponse>(
+    "/auth/refresh",
+    {},
+    { headers: csrf ? { "x-csrf-token": csrf } : {} },
+  );
   return res.data;
+}
+
+export async function logoutRequest(): Promise<void> {
+  await raw.post("/auth/logout").catch(() => {});
 }
 
 /**
@@ -47,30 +62,28 @@ export async function refreshTokens(refreshToken: string): Promise<TokenResponse
  * like the whole app was broken.
  */
 export async function tryRefreshAuth(): Promise<boolean> {
-  const { refreshToken, user, setSession, logout } = useAuthStore.getState();
+  const { user, setSession, logout } = useAuthStore.getState();
 
-  if (refreshToken) {
-    try {
-      const res = await refreshTokens(refreshToken);
-      setSession(res.user, res.accessToken, res.refreshToken);
-      return true;
-    } catch {
-      /* fall through to guest re-entry (guests only) */
-    }
+  try {
+    const res = await refreshTokens();
+    setSession(res.user, res.accessToken, res.csrfToken);
+    return true;
+  } catch {
+    /* fall through to guest re-entry (guests only) */
   }
 
   // Nothing to heal: a first-time visitor has no session to recover.
-  if (!refreshToken && !user) return false;
+  if (!user) return false;
 
   // Registered accounts cannot be re-created silently — they must sign in.
-  if (user && !user.isGuest) {
+  if (!user.isGuest) {
     logout();
     return false;
   }
 
   try {
     const fresh = await createGuest();
-    setSession(fresh.user, fresh.accessToken, fresh.refreshToken);
+    setSession(fresh.user, fresh.accessToken, fresh.csrfToken);
     return true;
   } catch {
     logout();

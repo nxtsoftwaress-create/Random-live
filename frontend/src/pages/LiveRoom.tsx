@@ -156,7 +156,7 @@ export default function LiveRoom() {
       }
       if (disposed) return;
 
-      const session = startCallSession({
+      const session = await startCallSession({
         socket,
         roomId,
         polite: role !== "a", // room creator ("a") is the impolite peer

@@ -1,5 +1,6 @@
 import type { Socket } from "socket.io-client";
 import { Peer } from "./peer";
+import { buildPcConfig } from "./configuration";
 import type { IcePayload, SignalPayload } from "../types/socket";
 
 export interface CallSession {
@@ -11,7 +12,7 @@ export interface CallSession {
  * Wires a Peer to the signaling socket for one room and returns a handle.
  * The server relays offers/answers/ICE; media flows peer-to-peer.
  */
-export function startCallSession(opts: {
+export async function startCallSession(opts: {
   socket: Socket;
   roomId: string;
   polite: boolean;
@@ -20,8 +21,30 @@ export function startCallSession(opts: {
   onRemoteStream: (stream: MediaStream) => void;
   onConnectionState: (state: RTCPeerConnectionState) => void;
   onRoute: (route: "direct" | "relay" | null) => void;
-}): CallSession {
+}): Promise<CallSession> {
   const { socket, roomId } = opts;
+
+  // ICE config fetch is async — queue any signaling that arrives meanwhile
+  // so a fast partner offer is never dropped.
+  const queued: Array<() => void> = [];
+  let peerRef: Peer | null = null;
+  const onOffer = ({ sdp }: SignalPayload): void => {
+    const run = () =>
+      void peerRef?.receiveDescription(JSON.parse(sdp)).catch((err) => console.error("[webrtc] offer", err));
+    if (peerRef) run(); else queued.push(run);
+  };
+  const onAnswer = ({ sdp }: SignalPayload): void => {
+    const run = () =>
+      void peerRef?.receiveDescription(JSON.parse(sdp)).catch((err) => console.error("[webrtc] answer", err));
+    if (peerRef) run(); else queued.push(run);
+  };
+  const onIce = ({ candidate }: IcePayload): void => {
+    const run = () => void peerRef?.addIceCandidate(candidate).catch(() => {});
+    if (peerRef) run(); else queued.push(run);
+  };
+  socket.on("webrtc_offer", onOffer);
+  socket.on("webrtc_answer", onAnswer);
+  socket.on("webrtc_ice_candidate", onIce);
 
   const peer = new Peer(opts.polite, {
     onLocalDescription: (description) => {
@@ -43,7 +66,7 @@ export function startCallSession(opts: {
         }, 2500);
       }
     },
-  });
+  }, await buildPcConfig());
 
   if (opts.localStream) {
     peer.addLocalStream(opts.localStream);
@@ -51,19 +74,8 @@ export function startCallSession(opts: {
     peer.addReceiveOnly();
   }
 
-  const onOffer = ({ sdp }: SignalPayload): void => {
-    void peer.receiveDescription(JSON.parse(sdp)).catch((err) => console.error("[webrtc] offer", err));
-  };
-  const onAnswer = ({ sdp }: SignalPayload): void => {
-    void peer.receiveDescription(JSON.parse(sdp)).catch((err) => console.error("[webrtc] answer", err));
-  };
-  const onIce = ({ candidate }: IcePayload): void => {
-    void peer.addIceCandidate(candidate).catch(() => {});
-  };
-
-  socket.on("webrtc_offer", onOffer);
-  socket.on("webrtc_answer", onAnswer);
-  socket.on("webrtc_ice_candidate", onIce);
+  peerRef = peer;
+  queued.splice(0).forEach((run) => run());
 
   return {
     peer,
