@@ -15,7 +15,8 @@ export function startCallSession(opts: {
   socket: Socket;
   roomId: string;
   polite: boolean;
-  localStream: MediaStream;
+  /** Null when camera/mic are unavailable — session runs receive-only. */
+  localStream: MediaStream | null;
   onRemoteStream: (stream: MediaStream) => void;
   onConnectionState: (state: RTCPeerConnectionState) => void;
   onRoute: (route: "direct" | "relay" | null) => void;
@@ -44,7 +45,11 @@ export function startCallSession(opts: {
     },
   });
 
-  peer.addLocalStream(opts.localStream);
+  if (opts.localStream) {
+    peer.addLocalStream(opts.localStream);
+  } else {
+    peer.addReceiveOnly();
+  }
 
   const onOffer = ({ sdp }: SignalPayload): void => {
     void peer.receiveDescription(JSON.parse(sdp)).catch((err) => console.error("[webrtc] offer", err));

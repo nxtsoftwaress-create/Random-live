@@ -59,6 +59,25 @@ export class Peer {
     }
   }
 
+  /**
+   * No camera/mic on this side: still negotiate so the partner's audio/video
+   * can arrive. Without transceivers there is nothing to offer/answer and
+   * the call sits in "connecting" forever.
+   */
+  addReceiveOnly(): void {
+    this.pc.addTransceiver("video", { direction: "recvonly" });
+    this.pc.addTransceiver("audio", { direction: "recvonly" });
+  }
+
+  /** Re-gather ICE candidates after a network change or a failed route. */
+  restartIce(): void {
+    try {
+      this.pc.restartIce();
+    } catch {
+      /* older browser without restartIce — timeout UI still covers the user */
+    }
+  }
+
   async receiveDescription(description: RTCSessionDescriptionInit): Promise<void> {
     const readyForOffer =
       !this.makingOffer &&
