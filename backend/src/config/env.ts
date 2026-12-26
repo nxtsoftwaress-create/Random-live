@@ -36,6 +36,9 @@ const schema = z.object({
     .default("stun:stun.cloudflare.com:3478,stun:stun.l.google.com:19302"),
   TURN_URL: z.string().optional().default(""),
   TURN_USERNAME: z.string().optional().default(""),
+  /** coturn use-auth-secret: enables short-lived TURN credentials. */
+  TURN_SHARED_SECRET: z.string().optional().default(""),
+  SENTRY_DSN: z.string().optional().default(""),
   TURN_PASSWORD: z.string().optional().default(""),
 
   MATCH_TICK_MS: z.coerce.number().int().positive().default(300),

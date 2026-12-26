@@ -6,6 +6,7 @@ export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "/api/v1",
   // Safety margin for a cold instance (free Render sleeps after 15 min idle).
   timeout: 15_000,
+  withCredentials: true,
 });
 
 api.interceptors.request.use((config) => {

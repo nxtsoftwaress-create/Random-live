@@ -27,6 +27,10 @@ export async function getPresence(userId: string): Promise<string | null> {
   return redis.get(key(userId));
 }
 
+export function liveSocketCount(userId: string): number {
+  return localSockets.get(userId)?.size ?? 0;
+}
+
 /** True while at least one socket for this user is still connected. */
 export function hasLiveSockets(userId: string): boolean {
   return (localSockets.get(userId)?.size ?? 0) > 0;

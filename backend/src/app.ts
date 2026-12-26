@@ -12,7 +12,15 @@ export function createApp(): express.Express {
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
+      },
+      // API is called cross-origin by design (Vercel frontend -> Render API).
+      crossOriginResourcePolicy: { policy: "cross-origin" },
+    }),
+  );
   app.use(cors(corsOptions));
   app.use(express.json({ limit: "100kb" }));
   // Global API cap per IP. Generous on purpose: the health-check ping, keep-alive

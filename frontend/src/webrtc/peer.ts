@@ -1,4 +1,3 @@
-import { pcConfig } from "./configuration";
 
 export interface PeerEvents {
   onLocalDescription: (description: RTCSessionDescriptionInit) => void;
@@ -21,10 +20,10 @@ export class Peer {
   private ignoreOffer = false;
   private settingRemoteAnswerPending = false;
 
-  constructor(polite: boolean, events: PeerEvents) {
+  constructor(polite: boolean, events: PeerEvents, config: RTCConfiguration) {
     this.polite = polite;
     this.events = events;
-    this.pc = new RTCPeerConnection(pcConfig);
+    this.pc = new RTCPeerConnection(config);
 
     this.pc.onicecandidate = ({ candidate }) => {
       this.events.onIceCandidate(candidate ? candidate.toJSON() : null);

@@ -6,6 +6,7 @@ import { createSocketServer } from "./websocket/socket.js";
 import { startMatchmaker, stopMatchmaker } from "./services/matchmaking.service.js";
 import { prisma } from "./config/prisma.js";
 import { closeRealRedis, initStores } from "./config/store.js";
+import { initSentry } from "./config/sentry.js";
 
 export interface RunningServer {
   httpServer: http.Server;
@@ -31,6 +32,8 @@ function installProcessGuards(): void {
 }
 
 /** Assembles the full server (REST + Socket.IO). Reused by integration tests. */
+initSentry();
+
 export function buildServer(): { httpServer: http.Server; io: ReturnType<typeof createSocketServer> } {
   const app = createApp();
   const httpServer = http.createServer(app);
