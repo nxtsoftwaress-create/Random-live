@@ -355,7 +355,7 @@ export async function initStores(): Promise<{ redis: RedisState; db: "postgres" 
     redis = probe as unknown as RedisLike;
     redisState = "redis";
   } else if (env.PERSISTENCE === "real") {
-    throw new Error(`PERSISTENCE=real but REDIS_URL (${env.REDIS_URL}) is unreachable`);
+    throw new Error("PERSISTENCE=real but REDIS_URL is unreachable");
   } else {
     redis = new MemRedis();
     redisState = "memory";

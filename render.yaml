@@ -1,4 +1,4 @@
-# Render Blueprint — Random Live backend (free, in-memory demo mode)
+# Render Blueprint — Random Live backend (free plan, real Postgres+Redis)
 # Deploy: render.com → New + → Blueprint → this repo, or
 #   https://render.com/deploy?repo=https://github.com/nxtsoftwaress-create/Random-live
 #
@@ -20,8 +20,8 @@ services:
     # then omit the dev-flagged @types/* packages — which tsc needs. Hence
     # --include=dev in the install that precedes the build.
     buildCommand: npm ci --include=dev && npm run prisma:generate && npm run build
-    # Memory mode: no database reachable, so no `db:migrate` — data resets on restart.
-    startCommand: npm start
+    # Real DB: apply Prisma migrations before boot so tables always exist.
+    startCommand: npx prisma migrate deploy && npm start
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_ENV
@@ -30,12 +30,17 @@ services:
       - key: NODE_VERSION
         value: "20"
       - key: PERSISTENCE
-        value: memory
-      # Dummy URLs — env.ts requires them to be non-empty, memory stores never dial them.
+        value: real
       - key: DATABASE_URL
-        value: postgresql://memory:memory@127.0.0.1:5432/memory
+        sync: false
       - key: REDIS_URL
-        value: redis://127.0.0.1:6379
+        sync: false
+      - key: TURN_URL
+        sync: false
+      - key: TURN_USERNAME
+        sync: false
+      - key: TURN_PASSWORD
+        sync: false
       - key: CLIENT_URL
         sync: false
       - key: JWT_ACCESS_SECRET
