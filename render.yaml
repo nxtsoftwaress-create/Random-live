@@ -21,7 +21,7 @@ services:
     # --include=dev in the install that precedes the build.
     buildCommand: npm ci --include=dev && npm run prisma:generate && npm run build
     # Real DB: apply Prisma migrations before boot so tables always exist.
-    startCommand: npx prisma migrate deploy && npm start
+    startCommand: if [ "$PERSISTENCE" = "real" ]; then npx prisma migrate deploy; fi && npm start
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_ENV
