@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { MessageSquareText, Search, SlidersHorizontal, Video } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -5,6 +6,7 @@ import { clsx } from "clsx";
 import { Button } from "../components/ui/Button";
 import { useSettingsStore } from "../store/settings.store";
 import { updateMe } from "../services/user.api";
+import { deviceSummary, getCachedLocalStream } from "../webrtc/media";
 import {
   AGES,
   COUNTRIES,
@@ -41,6 +43,17 @@ export default function Preferences() {
     markChosen,
   } = useSettingsStore();
 
+  const [hasCamera, setHasCamera] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (getCachedLocalStream()?.getVideoTracks().length) {
+      setHasCamera(true);
+      return;
+    }
+    deviceSummary()
+      .then((d) => setHasCamera(d.cameras > 0))
+      .catch(() => setHasCamera(false));
+  }, []);
+
   const findSomeone = async (): Promise<void> => {
     markChosen();
     // Best-effort persistence to the profile — local state already holds it.
@@ -74,7 +87,11 @@ export default function Preferences() {
           >
             <Video className="h-6 w-6 text-brand-light" />
             <span className="text-sm font-medium text-white">Video chat</span>
-            <span className="text-xs text-slate-500">Face-to-face + text</span>
+            <span className="text-xs text-slate-500">
+              {hasCamera === false
+                ? "Receive only — no camera found"
+                : "Face-to-face + text"}
+            </span>
           </button>
           <button
             onClick={() => setMode("text")}

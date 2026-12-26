@@ -9,6 +9,7 @@ import {
   PhoneOff,
   RefreshCw,
   SkipForward,
+  TriangleAlert,
   Video as VideoIcon,
   VideoOff,
   Zap,
@@ -115,6 +116,10 @@ export default function LiveRoom() {
   const { audioMuted, videoMuted, setAudioMuted, setVideoMuted } = useSettingsStore();
 
   const [reportOpen, setReportOpen] = useState(false);
+  const [mediaUnavailable, setMediaUnavailable] = useState(false);
+  const [connectionFailed, setConnectionFailed] = useState(false);
+  const [textFallback, setTextFallback] = useState(false);
+  const iceRestartedRef = useRef(false);
   const [chatOpen, setChatOpen] = useState(() => window.innerWidth >= 1024);
   const [seenCount, setSeenCount] = useState(0);
 
@@ -134,6 +139,7 @@ export default function LiveRoom() {
     }
 
     let disposed = false;
+    const timers: number[] = [];
 
     void (async () => {
       let stream: MediaStream | null = null;
@@ -141,10 +147,14 @@ export default function LiveRoom() {
         stream = await getOrCreateLocalStream(true, true);
         useRoomStore.getState().setLocalStream(stream);
       } catch (err) {
+        // No camera/mic must not strand the call in "Connecting": run the
+        // session receive-only so the partner's media can still arrive and
+        // text chat stays usable.
         const d = describeMediaError(err);
-        toast("error", `${d.title} — continuing in text-only mode`);
+        setMediaUnavailable(true);
+        toast("error", `${d.title} — you can still see/hear your partner and chat`);
       }
-      if (disposed || !stream) return;
+      if (disposed) return;
 
       const session = startCallSession({
         socket,
@@ -155,18 +165,49 @@ export default function LiveRoom() {
         onConnectionState: (state) => {
           const store = useRoomStore.getState();
           store.setConnection(state);
-          if (state === "connected") store.setPhase("live");
-          if (state === "failed") toast("error", "Connection failed — press NEXT to try again");
+          if (state === "connected") {
+            store.setPhase("live");
+            setConnectionFailed(false);
+          }
+          if (state === "failed" || state === "disconnected") {
+            if (!iceRestartedRef.current) {
+              iceRestartedRef.current = true;
+              sessionRef.current?.peer.restartIce();
+            } else if (state === "failed") {
+              setConnectionFailed(true);
+            }
+          }
         },
         onRoute: (route) => useRoomStore.getState().setIceRoute(route),
       });
       sessionRef.current = session;
 
-      socket.emit("media_state", { roomId, audioMuted, videoMuted });
+      // Never sit in "Connecting" forever: restart ICE once at 20s, then
+      // surface a failure panel (Retry / text chat / Next) at 35s.
+      timers.push(
+        window.setTimeout(() => {
+          if (useRoomStore.getState().connection !== "connected" && !iceRestartedRef.current) {
+            iceRestartedRef.current = true;
+            session.peer.restartIce();
+          }
+        }, 20_000),
+        window.setTimeout(() => {
+          if (useRoomStore.getState().connection !== "connected") {
+            setConnectionFailed(true);
+          }
+        }, 35_000),
+      );
+
+      socket.emit("media_state", {
+        roomId,
+        audioMuted: stream ? audioMuted : true,
+        videoMuted: stream ? videoMuted : true,
+      });
     })();
 
     return () => {
       disposed = true;
+      timers.forEach((t) => window.clearTimeout(t));
       sessionRef.current?.dispose();
       sessionRef.current = null;
       setupDoneRef.current = false;
@@ -295,8 +336,21 @@ export default function LiveRoom() {
     [socket, roomId],
   );
 
-  const live = phase === "live" && connection === "connected";
-  const connecting = !live && phase !== "partner_left" && phase !== "ended";
+  const retryConnection = (): void => {
+    setConnectionFailed(false);
+    setTextFallback(false);
+    iceRestartedRef.current = false;
+    sessionRef.current?.peer.restartIce();
+    window.setTimeout(() => {
+      if (useRoomStore.getState().connection !== "connected") {
+        setConnectionFailed(true);
+      }
+    }, 20_000);
+  };
+
+  const live = (phase === "live" && connection === "connected") || textFallback;
+  const connecting =
+    !live && !connectionFailed && phase !== "partner_left" && phase !== "ended";
 
   return (
     <div className="relative h-screen w-full overflow-hidden bg-black">
@@ -364,7 +418,7 @@ export default function LiveRoom() {
 
         <div className="flex items-center gap-2">
           <StatusPill tone={live ? "live" : "connecting"} className="hidden sm:inline-flex">
-            {live ? "Live" : "Connecting"}
+            {live ? "Live" : connectionFailed ? "Connection failed" : "Connecting"}
           </StatusPill>
           {iceRoute && (
             <StatusPill tone={iceRoute === "relay" ? "connecting" : "live"} className="hidden md:inline-flex">
@@ -417,6 +471,57 @@ export default function LiveRoom() {
         )}
       </AnimatePresence>
 
+      {/* Connection-failed panel: never trap the user in "Connecting" */}
+      <AnimatePresence>
+        {connectionFailed && !textFallback && phase !== "partner_left" && phase !== "ended" && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 z-30 flex items-center justify-center bg-void/70 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.92, y: 14 }}
+              animate={{ scale: 1, y: 0 }}
+              className="glass-strong flex flex-col items-center gap-3 px-8 py-8 text-center"
+            >
+              <TriangleAlert className="h-8 w-8 text-amber-300" />
+              <p className="font-display text-xl font-semibold text-white">
+                Video couldn't connect
+              </p>
+              <p className="max-w-xs text-sm text-slate-400">
+                {mediaUnavailable
+                  ? "No camera/mic was found on this device. You can retry, continue with text chat, or meet someone new."
+                  : "The media route failed. Retry, continue with text chat, or meet someone new."}
+              </p>
+              <div className="mt-2 flex flex-wrap justify-center gap-2">
+                <button
+                  onClick={retryConnection}
+                  className="rounded-full bg-gradient-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-medium text-white transition hover:brightness-110"
+                >
+                  Retry connection
+                </button>
+                <button
+                  onClick={() => {
+                    setTextFallback(true);
+                    setChatOpen(true);
+                  }}
+                  className="glass rounded-full px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10"
+                >
+                  Continue text chat
+                </button>
+                <button
+                  onClick={handleNext}
+                  className="glass rounded-full px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10"
+                >
+                  Next person
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Partner-left / ended overlays */}
       <AnimatePresence>
         {(phase === "partner_left" || phase === "ended") && (
@@ -461,9 +566,12 @@ export default function LiveRoom() {
             label="You"
             className="aspect-video shadow-glow-lg"
           />
-          {videoMuted && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-black/65">
+          {(videoMuted || !localStream) && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-2xl bg-black/65">
               <VideoOff className="h-6 w-6 text-slate-300" />
+              {!localStream && (
+                <span className="text-[11px] text-slate-400">Camera unavailable</span>
+              )}
             </div>
           )}
         </motion.div>
