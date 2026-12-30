@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../components/ui/Button";
 import { AdSlot } from "../components/AdSlot";
 import { useAuthStore } from "../store/auth.store";
+import { GUIDES } from "../content/articles";
 
 const container = {
   hidden: {},
@@ -52,7 +53,7 @@ export default function Landing() {
           className="glass mb-8 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs text-slate-300"
         >
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-          Safe &amp; moderated · 18+ only
+          18+ only · Report in every call
         </motion.div>
 
         <motion.h1
@@ -142,6 +143,115 @@ export default function Landing() {
               Contact
             </Link>
           </p>
+        </motion.section>
+
+
+        <motion.section variants={item} className="mt-12 w-full text-left">
+          <h2 className="font-display text-2xl font-semibold text-white">How matching works</h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            When you start a search you enter a waiting queue for the mode you picked — video or
+            text. Filters are optional and mutual: language, interests, a chat topic, a country or
+            an age range only pair you with someone whose choices fit yours, and shared interests
+            rank a pair higher because conversations with something in common last longer. If the
+            queue is small, the search widens after about ten seconds rather than leaving you
+            waiting forever, and people who have waited longest go first. Two people who met
+            recently are not immediately matched again, so pressing Next always means a genuinely
+            new conversation.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            Video and audio travel directly between the two browsers using WebRTC. Our server only
+            introduces the two connections; when a strict network blocks a direct connection, the
+            media is relayed, still encrypted in transit, and nothing is stored afterwards. Text
+            chat works even if you decline camera and microphone entirely.
+          </p>
+        </motion.section>
+
+        <motion.section variants={item} className="mt-12 w-full text-left">
+          <h2 className="font-display text-2xl font-semibold text-white">
+            Who Random Live is for — and who it is not for
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            It is for adults who want a real conversation without a feed, a follower count or a
+            profile to maintain: language learners practising with native speakers, people in a
+            new city or a quiet house, the curious and the shy. It is not a dating app, not a
+            place to promote a business or recruit strangers, and not a substitute for professional
+            support if loneliness is weighing on you. Our guides talk about each of those honestly,
+            including how to keep random chat a pleasure rather than a habit that eats your
+            evening.
+          </p>
+        </motion.section>
+
+        <motion.section variants={item} className="mt-12 w-full text-left">
+          <h2 className="font-display text-2xl font-semibold text-white">Safety, stated plainly</h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            The service is 18+ and age is self-declared at the safety screen — we do not demand
+            identity documents from guests, and we will not pretend a confirmation screen is
+            verification. Chat messages pass a filter that blocks links and abusive terms. Every
+            call has a report button that sends the category and session reference to the server
+            for the maintainer to review, and leaving is always one tap with no explanation owed.
+            Because video is peer-to-peer and never watched or recorded by us, moderation is not
+            live; the{' '}
+            <Link to="/safety" className="text-slate-200 underline decoration-white/20 underline-offset-4 hover:text-white">
+              safety page
+            </Link>{' '}
+            explains exactly what that means and how to protect yourself.
+          </p>
+        </motion.section>
+
+        <motion.section variants={item} className="mt-12 w-full text-left">
+          <h2 className="font-display text-2xl font-semibold text-white">
+            Guides worth reading before your first call
+          </h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {GUIDES.slice(0, 6).map((guide) => (
+              <Link
+                key={guide.slug}
+                to={`/${guide.slug}`}
+                className="glass p-4 text-sm text-slate-300 transition-colors hover:text-white"
+              >
+                <span className="block font-medium text-white">{guide.heading}</span>
+                <span className="mt-1 block text-slate-400">{guide.description}</span>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-slate-500">
+            <Link to="/guides" className="underline decoration-white/20 underline-offset-4 hover:text-slate-300">
+              All {GUIDES.length} guides
+            </Link>
+            {' · '}
+            <Link to="/about" className="underline decoration-white/20 underline-offset-4 hover:text-slate-300">
+              About Random Live
+            </Link>
+          </p>
+        </motion.section>
+
+        <motion.section variants={item} className="mt-12 w-full text-left">
+          <h2 className="font-display text-2xl font-semibold text-white">Common questions</h2>
+          <dl className="mt-4 space-y-4">
+            {[
+              {
+                q: 'Is Random Live free?',
+                a: 'Yes. Chat is free with no account and no paid tier. Advertising on content pages covers the running costs; ads are not placed inside calls.',
+              },
+              {
+                q: 'Do I need a camera?',
+                a: 'No. Text chat works without camera or microphone, and many people prefer it. Video is there when you want it.',
+              },
+              {
+                q: 'Can the other person record me?',
+                a: 'We never record video or audio, but no website can stop someone photographing their own screen. Treat a random chat like a public room and never share anything you would not want repeated.',
+              },
+              {
+                q: 'What if a conversation goes wrong?',
+                a: 'End the call — leaving needs no reason — and use the report button so the session reference is captured for review. For threats or anything illegal, contact your local police as well.',
+              },
+            ].map((faq) => (
+              <div key={faq.q}>
+                <dt className="text-sm font-medium text-white">{faq.q}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-slate-400">{faq.a}</dd>
+              </div>
+            ))}
+          </dl>
         </motion.section>
 
         <motion.div variants={item} className="mt-12 w-full">

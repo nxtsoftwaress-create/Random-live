@@ -37,6 +37,7 @@ export function AppRoutes() {
         <Route path="/" element={<Landing />} />
         <Route path="/safety" element={<SafetyGate />} />
         <Route path="/how-it-works" element={<ContentPage slug="how-it-works" />} />
+        <Route path="/about" element={<ContentPage slug="about" />} />
         <Route path="/guides" element={<Guides />} />
         <Route path="/guides/:slug" element={<ContentPage />} />
         <Route path="/privacy" element={<ContentPage slug="privacy" />} />

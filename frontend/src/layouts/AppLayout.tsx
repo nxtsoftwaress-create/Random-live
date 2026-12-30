@@ -10,9 +10,23 @@ export function AppLayout() {
       <Background />
       <header className="relative z-10 flex items-center justify-between px-6 py-5 sm:px-10">
         <Logo />
-        <div className="hidden items-center gap-1.5 text-xs text-slate-400 sm:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 text-sm text-slate-400 md:flex">
+          <Link to="/how-it-works" className="transition-colors hover:text-white">
+            How it works
+          </Link>
+          <Link to="/guides" className="transition-colors hover:text-white">
+            Guides
+          </Link>
+          <Link to="/safety" className="transition-colors hover:text-white">
+            Safety
+          </Link>
+          <Link to="/about" className="transition-colors hover:text-white">
+            About
+          </Link>
+        </nav>
+        <div className="flex items-center gap-1.5 text-xs text-slate-400">
           <ShieldCheck className="h-4 w-4 text-emerald-400" />
-          Safe &amp; moderated · 18+
+          18+ · Report in every call
         </div>
       </header>
       <main className="relative z-10 flex flex-1 flex-col">
@@ -31,6 +45,9 @@ export function AppLayout() {
           </Link>
           <Link to="/safety" className="transition-colors hover:text-slate-300">
             Safety &amp; community rules
+          </Link>
+          <Link to="/about" className="transition-colors hover:text-slate-300">
+            About
           </Link>
           <Link to="/privacy" className="transition-colors hover:text-slate-300">
             Privacy

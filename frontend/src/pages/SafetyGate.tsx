@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Ban, Gavel, HeartCrack, ShieldAlert, VideoOff } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../components/ui/Button";
 import { useAuthStore } from "../store/auth.store";
 
@@ -19,7 +19,7 @@ export default function SafetyGate() {
   const [step, setStep] = useState<"age" | "rules">("age");
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-6 py-10">
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-6 py-10">
       <AnimatePresence mode="wait">
         {step === "age" ? (
           <motion.div
@@ -35,8 +35,8 @@ export default function SafetyGate() {
             </div>
             <h2 className="font-display text-2xl font-semibold text-white">Before you enter</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Random Live is a live video platform for adults. To keep the community safe,
-              everyone passes through a quick safety check first.
+              Random Live is a live video and text chat platform for adults aged 18 and over.
+              Please read the community rules and confirm your age before entering.
             </p>
             <p className="mt-6 font-display text-lg font-semibold text-white">
               Are you 18 years or older?
@@ -63,8 +63,9 @@ export default function SafetyGate() {
               Community Guidelines
             </h2>
             <p className="mt-2 text-center text-sm text-slate-400">
-              These rules are enforced by automated systems and human moderators. Violations
-              lead to reports, restrictions, or permanent bans.
+              Chat messages are filtered for links and abusive terms, and every call has a
+              report button. Reports are logged for the maintainer to review — review is not
+              instant, and video is never watched or recorded by us.
             </p>
             <ul className="mt-6 space-y-3">
               {guidelines.map((g, i) => (
@@ -99,6 +100,60 @@ export default function SafetyGate() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <section className="glass-strong mt-8 w-full p-7 text-left sm:p-9">
+        <h2 className="font-display text-2xl font-semibold text-white">
+          Safety and community rules
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-slate-300">
+          Random Live is for adults aged 18 and over. Age is self-declared on this screen — we do
+          not collect identity documents from guests, and we will not claim a confirmation screen
+          is verification. If you believe you have been matched with someone under 18, end the
+          call immediately and report it.
+        </p>
+        <h3 className="mt-6 font-display text-lg font-semibold text-white">What the site does</h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-300">
+          Chat messages pass through a filter before delivery: links are blocked and a set of
+          abusive terms is rejected. Every call has a report button; submitting a report sends
+          the category, your optional note and the session reference to the server, where it is
+          logged for the maintainer to review. Guest sessions that break the rules can be banned.
+          The matchmaker avoids immediately re-matching you with a recent partner, so ending a
+          call and pressing Next gives you a genuinely different person.
+        </p>
+        <h3 className="mt-6 font-display text-lg font-semibold text-white">
+          What the site cannot do
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-300">
+          Video and audio travel directly between the two browsers and are not recorded, stored
+          or watched by Random Live. That protects your privacy, and it also means nobody is
+          monitoring calls live and there is no recording to review afterwards. The site is run
+          by one person, so report review is not instant and there is no 24-hour moderation team.
+          Your fastest protection is always the End button: leaving is one tap, needs no
+          explanation, and carries no penalty.
+        </p>
+        <h3 className="mt-6 font-display text-lg font-semibold text-white">Protecting yourself</h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-300">
+          Share opinions and stories freely; share findable facts — full name, neighbourhood,
+          school, employer, phone number, social handles — slowly or never. Check what your
+          camera shows behind you, use headphones, and assume anything on screen could be
+          screenshotted. Be suspicious of anyone who pushes you to move to another platform
+          quickly, sends links, or asks for money, gift cards or verification codes.
+        </p>
+        <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
+          <Link to="/guides/random-video-chat-safety" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+            Safety checklist
+          </Link>
+          <Link to="/guides/avoiding-scams-in-random-chat" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+            Avoiding scams
+          </Link>
+          <Link to="/guides/privacy-in-random-chat" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+            Privacy in random chat
+          </Link>
+          <Link to="/contact" className="underline decoration-white/20 underline-offset-4 hover:text-white">
+            Contact and report a problem
+          </Link>
+        </p>
+      </section>
     </div>
   );
 }

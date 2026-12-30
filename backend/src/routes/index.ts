@@ -7,6 +7,7 @@ import { getIceServers } from "../controllers/ice.controller.js";
 import { getProfile, patchProfile } from "../controllers/user.controller.js";
 import { listMySessions } from "../controllers/session.controller.js";
 import { getHealth } from "../controllers/health.controller.js";
+import { postReport } from "../controllers/report.controller.js";
 
 export const apiRouter = Router();
 
@@ -37,3 +38,11 @@ apiRouter.patch("/users/me", requireAuth, asyncHandler(patchProfile));
 
 // ── Sessions ──────────────────────────────────────────────
 apiRouter.get("/sessions/me", requireAuth, asyncHandler(listMySessions));
+
+// ── Safety reports ────────────────────────────────────────
+apiRouter.post(
+  "/reports",
+  requireAuth,
+  rateLimit({ windowMs: 60_000, max: 10 }),
+  asyncHandler(postReport),
+);

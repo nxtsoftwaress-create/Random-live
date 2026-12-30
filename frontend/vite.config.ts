@@ -123,6 +123,62 @@ function guideIndexBody(): string {
   ].join("\n");
 }
 
+
+/**
+ * Homepage body for crawlers and reviewers. The React landing page replaces
+ * this on boot; the text mirrors what a visitor sees below the hero, so the
+ * prerendered copy and the rendered page tell the same story.
+ */
+function homeBody(): string {
+  const guides = ARTICLES.filter((a) => a.kind === "guide");
+  const featured = guides
+    .slice(0, 6)
+    .map(
+      (g) =>
+        `<li><a href="${SITE_URL}/${g.slug}">${escapeHtml(g.heading)}</a> — ${escapeHtml(g.description)}</li>`,
+    )
+    .join("");
+  return [
+    "<h1>Meet people. Talk. Connect.</h1>",
+    "<p>Random Live is a free one-to-one random video and text chat service for adults. You read the community rules, confirm you are 18 or older, continue as a guest — no account, no email, no phone number — and the matchmaker pairs you with one other person who is waiting to talk at the same time. Video and audio travel directly between the two browsers, so conversations are not recorded on our side. Pressing Next ends the conversation and finds someone new; pressing End stops altogether.</p>",
+    "<h2>How matching works</h2>",
+    "<p>When you start a search you enter a waiting queue for the mode you picked, video or text. Filters are optional and mutual: language, interests, a chat topic, a country or an age range only pair you with someone whose choices fit yours, and shared interests rank a pair higher. If the queue is small, the search widens after about ten seconds rather than leaving you waiting forever, and people who have waited longest are prioritised. Two people who met recently are not immediately matched again, so Next always means a genuinely new conversation.</p>",
+    "<h2>Who Random Live is for</h2>",
+    "<p>It is for adults who want a real conversation without a feed, a follower count or a profile to maintain: language learners practising with native speakers, people in a new city or a quiet house, the curious, the shy, and anyone who misses the early internet's habit of talking to strangers. It is not a dating app, not a place to promote a business or recruit, and not a substitute for professional support if loneliness is weighing on you. Our guides cover each of those honestly.</p>",
+    "<h2>Safety, stated plainly</h2>",
+    "<p>The service is 18+ and age is self-declared at the safety screen; we do not demand identity documents from guests and will not pretend a checkbox is verification. Chat messages pass a filter that blocks links and abusive terms. Every call has a report button that sends the category and session reference to the server for the maintainer to review, and leaving is always one tap with no explanation owed. Video is peer-to-peer and never watched or recorded by us, which also means moderation is not live — the safety page explains exactly what that means and how to protect yourself.</p>",
+    "<h2>Guides worth reading before your first call</h2>",
+    `<ul>${featured}</ul>`,
+    `<p><a href="${SITE_URL}/guides">Browse all guides</a> · <a href="${SITE_URL}/how-it-works">How Random Live works</a> · <a href="${SITE_URL}/about">About Random Live</a> · <a href="${SITE_URL}/safety">Safety and community rules</a> · <a href="${SITE_URL}/privacy">Privacy</a> · <a href="${SITE_URL}/terms">Terms</a> · <a href="${SITE_URL}/contact">Contact</a></p>`,
+    "<h2>Common questions</h2>",
+    "<h3>Is Random Live free?</h3>",
+    "<p>Yes. Chat is free with no account and no paid tier. Advertising on content pages covers the running costs; ads are not placed inside calls.</p>",
+    "<h3>Do I need a camera?</h3>",
+    "<p>No. Text chat works without camera or microphone, and many people prefer it. Video is there when you want it.</p>",
+    "<h3>Can the other person record me?</h3>",
+    "<p>We never record video or audio, but no website can stop someone photographing their own screen. Treat a random chat like a public room and never share anything you would not want repeated.</p>",
+    "<h3>What if a conversation goes wrong?</h3>",
+    "<p>End the call — leaving needs no reason — and use the report button so the session reference is captured for review. For threats or anything illegal, contact your local police as well.</p>",
+  ].join("\n");
+}
+
+/** Safety page body: the rules and limits, visible before any JavaScript. */
+function safetyBody(): string {
+  return [
+    "<h1>Safety and community rules</h1>",
+    "<p>Random Live is a one-to-one random video and text chat service for adults aged 18 and over. Before entering, everyone reads these rules and confirms their age. Age is self-declared — we do not collect identity documents from guests, and we will not claim a confirmation screen is verification. If you believe you have been matched with someone under 18, end the call immediately and report it.</p>",
+    "<h2>The rules</h2>",
+    "<ul><li>No harassment, hate speech or bullying.</li><li>No sexual content or nudity.</li><li>No threats, violence or illegal activity.</li><li>No scams, spam or impersonation.</li><li>No recording or screenshots of another person without their consent.</li></ul>",
+    "<h2>What the site does</h2>",
+    "<p>Chat messages pass through a filter before delivery: links are blocked and a set of abusive terms is rejected. Every call has a report button; submitting a report sends the category, your optional note and the session reference to the server, where it is logged for the maintainer to review. Guest sessions that break the rules can be banned. The matchmaker avoids immediately re-matching you with a recent partner, so ending a call and pressing Next gives you a genuinely different person.</p>",
+    "<h2>What the site cannot do</h2>",
+    "<p>Video and audio travel directly between the two browsers and are not recorded, stored or watched by Random Live. That protects your privacy, and it also means nobody is monitoring calls live and there is no recording to review afterwards. The site is run by one person, so report review is not instant and there is no 24-hour moderation team. Your fastest protection is always the End button: leaving is one tap, needs no explanation, and carries no penalty.</p>",
+    "<h2>Protecting yourself</h2>",
+    "<p>Share opinions and stories freely; share findable facts — full name, neighbourhood, school, employer, phone number, social handles — slowly or never. Check what your camera shows behind you, use headphones, and assume anything on screen could be screenshotted. Be suspicious of anyone who pushes you to move to another platform quickly, sends links, or asks for money, gift cards or verification codes: those are the standard scam scripts, covered in detail in our guides.</p>",
+    `<p><a href="${SITE_URL}/guides/random-video-chat-safety">Random video chat safety checklist</a> · <a href="${SITE_URL}/guides/avoiding-scams-in-random-chat">Avoiding scams in random chat</a> · <a href="${SITE_URL}/guides/privacy-in-random-chat">Privacy in random chat</a> · <a href="${SITE_URL}/contact">Contact and report a problem</a> · <a href="${SITE_URL}/privacy">Privacy policy</a> · <a href="${SITE_URL}/terms">Terms of use</a></p>`,
+  ].join("\n");
+}
+
 /**
  * Search engines and reviewers get the shell before any JavaScript runs, so a
  * client-side <title> update is invisible to them. For each public content
@@ -135,6 +191,8 @@ const STATIC_PAGES: StaticPage[] = [
     title: "Video Chat Safety, Privacy & Reporting | Random Live",
     description:
       "Age requirements, reporting, blocking and moderation on Random Live — plus how little data we keep by design.",
+    body: safetyBody(),
+    updated: "2026-12-31",
   },
   {
     path: "guides",
@@ -210,6 +268,18 @@ function writeStaticPages(): void {
     } catch {
       /* read-only or missing dist — skip */
     }
+  }
+
+  // Homepage last: static pages above are derived from the bare shell, so
+  // filling #root here cannot leak homepage copy into guide pages.
+  try {
+    const home = shell.replace(
+      '<div id="root"></div>',
+      `<div id="root">\n${homeBody()}\n</div>`,
+    );
+    writeFileSync(fileURLToPath(new URL("./dist/index.html", import.meta.url)), home);
+  } catch {
+    /* read-only or missing dist — skip */
   }
 }
 

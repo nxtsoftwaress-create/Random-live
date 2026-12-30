@@ -38,7 +38,7 @@ export interface Article {
 export const SITE_URL = "https://random-live.vercel.app";
 export const REPO_URL = "https://github.com/nxtsoftwaress-create/Random-live";
 
-const UPDATED = "2026-12-05";
+const UPDATED = "2026-12-31";
 
 export const ARTICLES: Article[] = [
   {
@@ -99,8 +99,8 @@ export const ARTICLES: Article[] = [
       {
         heading: "Moderation, reporting and blocking",
         paragraphs: [
-          "Chat messages pass through a content filter before they are delivered, and the in-call menu has a one-tap report and block. Reporting captures the session identifiers needed to review what happened; blocking prevents that person from being matched with you again.",
-          "Reports are reviewed by a human. Accounts and guest sessions that break the rules — nudity in public areas, harassment, threats, spam, sexual content involving minors — are removed, and serious cases are reported to the relevant authority.",
+          "Chat messages pass through a content filter before they are delivered: links are blocked, and a set of abusive terms is rejected. The in-call report button sends the category, your optional note and the session reference to the server, where reports are logged for the maintainer to review. Ending a call is always one tap, and the matchmaker avoids immediately re-matching you with a recent partner.",
+          "Honesty matters here: Random Live is run by one person, so there is no 24-hour moderation team and video is never watched or recorded by us — it travels directly between browsers. Reports are reviewed, and guest sessions that break the rules can be banned, but that review is not instant. Your fastest protection is always the End button, and for anything illegal or threatening you should contact your local police as well as reporting it here.",
           "Everyone on the site must be 18 or older. If you believe you have been matched with someone under 18, end the call and report it immediately.",
         ],
       },
@@ -426,6 +426,19 @@ export const ARTICLES: Article[] = [
           "Be the person you would want to be matched with: camera ready, sound working, curious about the other person, quick to respect a boundary and quick to end a conversation that is not working. That is the whole etiquette guide, and everything above is just detail.",
         ],
       },
+      {
+        heading: "Listening is most of the job",
+        paragraphs: [
+          "The partners people remember are rarely the funniest or the most interesting; they are the ones who actually listened. In a five-minute call that means three concrete things. React to what was said before adding your own story, so the other person knows it landed. Remember the detail from two minutes ago — the city, the job, the dog's name — and use it once; nothing signals attention faster. And ask the follow-up question instead of the next question: “how did that end up happening?” beats changing the subject to your own list every time.",
+          "It also means tolerating a pause. On video, a two-second silence feels enormous and is usually just someone thinking, translating, or deciding how honest to be. Jumping in to fill every gap turns a conversation into a monologue with interruptions. Let the pause breathe, smile, and let them finish the thought.",
+        ],
+      },
+      {
+        heading: "If you are the quiet one",
+        paragraphs: [
+          "Etiquette is not a performance standard, and quiet people are not bad partners. A few low-effort habits carry a conversation without requiring you to become someone else: ask one real question and follow where it goes; offer small specifics about your own day instead of “not much”; and say plainly if you are shy or practising the language, because people are remarkably kind once they know. What reads as disinterest is silence plus a wandering gaze — if you are looking at another screen, the other person can tell, and they will assume the conversation is the thing you are not looking at.",
+        ],
+      },
     ],
   },
 
@@ -480,6 +493,26 @@ export const ARTICLES: Article[] = [
           "Practise in short bursts. Ten five-minute conversations teach more than one fifty-minute one, because each restart forces you through the introductions, the questions and the small talk that real fluency is built from.",
         ],
       },
+      {
+        heading: "A simple structure for a practice call",
+        paragraphs: [
+          "Five minutes with a shape beats twenty without one. A structure that works at almost any level: one minute of introductions you have rehearsed until they are automatic; two minutes on a topic you prepared three questions for; one minute describing something — your street, your job, a photo on your phone — because description is where vocabulary gaps show up and get filled; and a final minute where you ask them to teach you one phrase people actually say, the kind no textbook includes. That last minute is often the most valuable, and it ends the call on a gift rather than a stall.",
+          "Keep a notebook or a notes app open beside the call, not to script yourself, but to catch the words that escaped you. Writing down the word you needed, in the moment you needed it, is the closest thing language learning has to a cheat code. Review the list the next day and those words are yours.",
+        ],
+      },
+      {
+        heading: "Levels: beginners and the nearly fluent",
+        paragraphs: [
+          "Beginners underestimate how much conversation fifty words can hold if the other person is willing, and willingness is mostly about expectations. Say your level in the first sentence, keep questions simple, and use the chat box for anything that will not come out of your mouth — typing a word is not failure, it is a bridge. Short calls are your friend: three good minutes, a warm goodbye, and another match while your courage is up.",
+          "At the other end, intermediate and advanced learners plateau because polite strangers simplify for them. Ask explicitly for the real thing: “Please speak to me like a friend, not a student — full speed, slang and all.” Then choose topics that stretch you — explaining your work, arguing about a film, telling a story with a twist — because fluency is built in the sentences you almost cannot finish.",
+        ],
+      },
+      {
+        heading: "Turning practice into a habit",
+        paragraphs: [
+          "Random chat's great advantage is zero scheduling, and its great weakness is zero commitment. The learners who improve are the ones who attach it to something that already happens: ten minutes with morning coffee, two calls after lunch, a standing Sunday session. Track it lightly — a tally of calls this week, the notebook of rescued words — because visible progress is what carries you through the plateau weeks when every conversation feels like the same conversation. It is not the same conversation. You are just finally fluent enough to notice the ceiling, which is what progress feels like from inside.",
+        ],
+      },
     ],
   },
 
@@ -490,7 +523,7 @@ export const ARTICLES: Article[] = [
     heading: "Making friends online as an adult, without oversharing",
     description:
       "How adults actually turn random chats into real friendships: pacing trust, moving to other apps safely, spotting one-sided connections, and keeping boundaries that hold.",
-    updated: "2026-12-19",
+    updated: UPDATED,
     intro:
       "Adult friendship is harder than it used to be. Work is remote, school friends have scattered, and most social apps are built around broadcasting rather than talking. One-to-one random chat is one of the few places left where you simply meet a stranger and talk — which is why people do make genuine friends there. This guide is about doing that well: how a five-minute conversation becomes a friendship, and how to pace trust so that getting closer never means getting exposed.",
     sections: [
@@ -569,7 +602,7 @@ export const ARTICLES: Article[] = [
     heading: "Avoiding scams in random chat: scripts, red flags and recovery",
     description:
       "The exact scam scripts used in random video and text chat — crypto pitches, recording threats, romance and job scams — how to recognise each in the first minute, and what to do if you already fell for one.",
-    updated: "2026-12-19",
+    updated: UPDATED,
     intro:
       "Scammers use random chat for the same reason everyone else does: it puts them face to face with a stranger in seconds, with no account history to check. The good news is that scams are scripts, not improvisation. Once you know the handful of scripts in circulation, you can recognise one in the first minute — usually before any harm is done. This guide walks through each script, the moment it gives itself away, and what to do if you are already partway into one.",
     sections: [
@@ -646,7 +679,7 @@ export const ARTICLES: Article[] = [
     heading: "Language practice on video chat: a complete method",
     description:
       "Turn random video chat into serious language practice: setting up exchanges, structuring a 30-minute session, correcting each other kindly, building vocabulary, and staying safe while you learn.",
-    updated: "2026-12-19",
+    updated: UPDATED,
     intro:
       "Apps teach you words; people teach you a language. Random video chat is one of the fastest ways to get real speaking practice, because it supplies the one thing courses cannot: a native speaker, right now, who will react to what you actually say. Used casually it is fun. Used with a method, it is how people become genuinely conversational. Here is the method — how to find partners, structure a session, handle correction, and turn random chats into steady progress.",
     sections: [
@@ -723,7 +756,7 @@ export const ARTICLES: Article[] = [
     heading: "Conversation topics by interest: what to talk about",
     description:
       "Deep conversation topics organised by interest — music, film, sport, food, travel, gaming, books and work — with follow-up questions that keep a random chat alive past the first minute.",
-    updated: "2026-12-19",
+    updated: UPDATED,
     intro:
       "“Where are you from?” buys you thirty seconds. What buys you thirty minutes is a shared interest explored properly — not just naming favourites, but comparing, recommending, disagreeing and telling the stories behind them. This guide organises conversation topics by interest, with the follow-up questions that turn a topic into a conversation. Pick the section that fits the person in front of you, or use the interest filters to meet people who already share yours.",
     sections: [
@@ -783,6 +816,24 @@ export const ARTICLES: Article[] = [
           "Every conversation has a natural end, and recognising it is a skill, not a failure. If answers get shorter and energy drops, either change register — from facts to a story, from light to a slightly deeper question — or close warmly: “I enjoyed this, I am going to head off.” A good ending leaves both people glad they met, which is the whole point. Then press Next and start again; the next stranger has a whole different set of interests to explore.",
         ],
       },
+      {
+        heading: "Everyday life in another place",
+        paragraphs: [
+          "Some of the richest random-chat material is aggressively ordinary. What does breakfast look like where you are? What time do people actually eat dinner, and who cooks? What does a school day, a commute, a wedding, a rainy Sunday look like? Ask what is expensive there that is cheap here, what everyone owns that visitors find strange, and what the weather does to people's moods. These questions work because everyone is the world's leading expert on their own daily life, and because the answers are never the ones you predicted. Ten minutes of this teaches more about a country than a documentary, and it gives the other person the pleasure of being interesting about things they thought were boring.",
+        ],
+      },
+      {
+        heading: "Opinions, dilemmas and small debates",
+        paragraphs: [
+          "Light disagreement is conversation fuel. Offer a dilemma with no correct answer — city or countryside, early bird or night owl, plan everything or improvise, the book or the film — and defend your side with more conviction than it deserves. Rank things together: the top three foods, the worst chores, the most overrated tourist sights. Ask what opinion they hold that gets them in trouble at family dinners. The rules are simple: keep stakes low, laugh at your own side too, and abandon any debate the moment it stops being fun for either of you. You are not there to win; you are there to find out how another mind works.",
+        ],
+      },
+      {
+        heading: "Stories: the questions that unlock them",
+        paragraphs: [
+          "Facts fill minutes; stories fill evenings. The questions that produce stories share a shape — they ask about a specific time, not a general habit. Not “do you travel?” but “what is the strangest place you have ever slept?” Not “do you like your job?” but “what happened on your worst day at work?” A reliable set: the best meal of your life and who was there; a skill you are secretly proud of; something you believed as a child that turned out to be completely wrong; the kindest thing a stranger has done for you — which, in a random chat, sometimes becomes a story about a previous random chat. Answer each one yourself, honestly and briefly, and the exchange takes care of itself.",
+        ],
+      },
     ],
     faq: [
       {
@@ -803,7 +854,7 @@ export const ARTICLES: Article[] = [
     heading: "Camera and microphone troubleshooting for video chat",
     description:
       "Fix the common video chat problems step by step: blocked permissions, black screen, echo, frozen video, no audio, and accessibility options including text chat and captions.",
-    updated: "2026-12-19",
+    updated: UPDATED,
     intro:
       "Most video chat problems are not broken hardware. They are a permission the browser remembered, another app holding the camera, or a network struggling with upload speed. This guide works through the failures in the order they actually occur, from the thirty-second fixes to the deeper ones, and finishes with accessibility options for people who cannot — or prefer not to — use voice and video at all.",
     sections: [
@@ -879,6 +930,280 @@ export const ARTICLES: Article[] = [
   },
 
   {
+    slug: "about",
+    kind: "page",
+    title: "About Random Live — Who Runs It and Why",
+    heading: "About Random Live",
+    description:
+      "Random Live is a small, independently run one-to-one random video and text chat service for adults. Who maintains it, how it is funded, and the principles it is built on.",
+    updated: UPDATED,
+    intro:
+      "Random Live is a small, independently run website that pairs two adults for a one-to-one video or text conversation. It exists for a simple reason: most of the internet is now feeds, followers and performance, and there are very few places left where you can simply talk to a stranger for five minutes with nothing to sell and nothing to prove. This page explains who runs the site, how it pays for itself, and what it deliberately does not do.",
+    sections: [
+      {
+        heading: "What Random Live is",
+        paragraphs: [
+          "You open the site, read the community rules, confirm you are 18 or older, and continue as a guest. There is no account to create, no email to verify and no profile to build. You may set a language, a few interests, a topic, a country or an age range, or you may leave everything open and go fully random. The matchmaker pairs you with one other person who is waiting at the same time, and the two of you talk — on video, by text, or both. Pressing Next ends that conversation and looks for someone new; pressing End stops altogether.",
+          "That is the entire product. There is no timeline, no follower graph, no public posting, no likes and no recommendation algorithm deciding whose face you should see. A conversation exists only while both people are in it, and when it ends, it ends.",
+        ],
+      },
+      {
+        heading: "Who runs it",
+        paragraphs: [
+          "Random Live is maintained by a single independent developer, not by a large platform company. The codebase is public, the infrastructure is deliberately modest — a small server that introduces the two browsers to each other, and peer-to-peer media between them — and support is handled by the same person who writes the code. That has real limits, which we would rather state plainly than hide: there is no 24-hour moderation team, no call centre, and no guarantee that a report is read within minutes. What there is, is a person who reads reports, fixes bugs, and is accountable for how the site behaves.",
+          "Because the team is small, the design leans on removing problems rather than policing them afterwards. Guest access means there is no public identity to perform for. Peer-to-peer video means there is no archive of conversations to leak. Text filters block links and a set of abusive terms before messages are delivered. None of that makes random chat risk-free — no honest site can promise that — but it shrinks the surface where harm can happen.",
+        ],
+      },
+      {
+        heading: "How the site pays for itself",
+        paragraphs: [
+          "Chat is free and there is no paid tier. The running costs — hosting, the relay servers that help some connections get through strict networks, and the domain — are covered by advertising shown on the site's content pages, such as this one and the guides. Ads are not placed inside calls, and we do not sell conversation data, because we do not collect it in the first place. If advertising ever stops covering the costs, the honest options are to shrink the service or close it, not to start charging for safety features or selling user data.",
+        ],
+      },
+      {
+        heading: "Principles we build by",
+        paragraphs: [
+          "Four principles decide most arguments about what to add to Random Live.",
+        ],
+        bullets: [
+          "Adults only, stated plainly. The service is for people aged 18 and over. Age is self-declared at the safety screen — we do not demand identity documents from guests, and we will not pretend a checkbox is verification. Anyone who believes they have been matched with a minor should end the call and report it.",
+          "Collect as little as possible. A guest profile, session times and the messages needed to review a report. Video and audio are never recorded by us.",
+          "Leaving must always be easy. Next and End are one tap, require no explanation, and carry no penalty. A conversation nobody can leave is not a conversation.",
+          "Say what the site actually does. If a feature is limited, the page describing it says so. Safety copy that overclaims helps nobody when something goes wrong.",
+        ],
+      },
+      {
+        heading: "What Random Live is not",
+        paragraphs: [
+          "It is not a dating app, and people who arrive expecting one usually leave disappointed. It is not a place to promote a business, recruit, or move strangers to another platform — spam and solicitation break the rules. It is not a substitute for professional help if you are lonely in a way that is hurting you; a good random conversation can brighten an evening, and our guide on healthy boundaries talks honestly about where that line sits. And it is not monitored live: video travels directly between browsers, so nobody at Random Live is watching your call. The safety page explains exactly what that means for reporting.",
+        ],
+      },
+      {
+        heading: "Get in touch",
+        paragraphs: [
+          "Bug reports, privacy requests, safety concerns and advertising questions all reach the maintainer through the contact page. The guides section is where we write down what we have learned about doing random chat well — staying safe, avoiding scams, practising a language, keeping a conversation alive — and it is updated as the site changes. If you use Random Live and something about it could be better, that feedback is genuinely the roadmap.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is Random Live really free?",
+        a: "Yes. There is no paid tier and no account. Advertising on content pages covers the running costs.",
+      },
+      {
+        q: "Who can see my video?",
+        a: "Only the person you are matched with. Video and audio travel directly between the two browsers and are not recorded or watched by Random Live.",
+      },
+      {
+        q: "How do I report a problem?",
+        a: "Use the report button inside the call so the session reference is captured, or reach the maintainer through the contact page. For anything urgent or illegal, contact your local police first.",
+      },
+    ],
+  },
+
+  {
+    slug: "guides/privacy-in-random-chat",
+    kind: "guide",
+    title: "Privacy in Random Chat: What Strangers Can and Cannot See",
+    heading: "Privacy in random chat: what strangers can and cannot see",
+    description:
+      "What the person you are matched with can actually learn about you in random video chat — your background, your connection, your words — and the practical steps that keep you anonymous.",
+    updated: UPDATED,
+    intro:
+      "Random chat feels anonymous because there is no profile, but anonymity is a set of small decisions, not a default. This guide walks through exactly what a stranger can and cannot see during a one-to-one video or text conversation, where the real leaks are, and the habits that close them. None of it requires technical skill — most of it is about what is behind you and what you say in the first two minutes.",
+    sections: [
+      {
+        heading: "What the other person sees by default",
+        paragraphs: [
+          "On video, they see whatever your camera sees: your face, your clothes, and everything in the frame behind you. That background is the most underestimated privacy leak in random chat. School uniforms, workplace logos, certificates with names, distinctive posters, a window view of a recognisable street, a family photo, a delivery box with an address label — all of it is information you are handing over before you have said a word. Sit in front of a plain wall if you can, and check the frame the way you would check a photo before posting it.",
+          "They also hear your environment. A television in another language, a station announcement, a family member calling your full name, a work call in the next room — audio leaks identity just as efficiently as video. Headphones and a closed door solve most of it.",
+          "In text chat, they see your words and your typing rhythm. That sounds like nothing, but people give away their city, school, employer, age and routine inside five messages without noticing, usually while answering innocent questions. The rule is simple: share the kind of detail that makes conversation good — opinions, stories, tastes — and withhold the kind that makes you findable.",
+        ],
+      },
+      {
+        heading: "What they cannot see",
+        paragraphs: [
+          "On a guest-based service like Random Live, the other person does not get your real name, email, phone number or social accounts, because the site never asked you for them. They cannot see your other conversations, your history, or whether you have used the site before. When the call ends, they have no channel to reach you through the site — there is no inbox, no friend request and no profile to revisit. That structural anonymity is real, and it is worth protecting by not volunteering the missing pieces yourself.",
+          "They also cannot watch you after the call ends. Your camera is active only while you are in a session and your browser shows its recording indicator; ending the call or closing the tab ends the stream. If you ever doubt it, revoke camera permission in the browser settings between sessions — it takes ten seconds to grant again.",
+        ],
+      },
+      {
+        heading: "The connection question, honestly",
+        paragraphs: [
+          "Peer-to-peer video means the two browsers connect to each other, and a direct connection can expose network information to the other endpoint in the way any direct connection does. In practice, for an ordinary user this reveals at most a rough region, the same level of detail any website sees. Where a direct connection is not possible, media is relayed through a server instead. If your situation genuinely requires hiding your network location — because of your job, your country, or a specific person you are avoiding — use a reputable VPN, and understand that it shifts trust to the VPN provider rather than removing it.",
+          "The more common risk is not technical at all. It is the screenshot. No website can stop the other person from photographing their own screen, and anything you show on camera should be treated as potentially saved. That single assumption — this could be kept — produces better decisions than any privacy setting.",
+        ],
+      },
+      {
+        heading: "A practical anonymity checklist",
+        paragraphs: [
+          "Run through this once and it becomes habit.",
+        ],
+        bullets: [
+          "Plain background, no logos, certificates, uniforms or window views in frame.",
+          "Headphones on, door closed, nobody about to call your full name.",
+          "A first name only if you give one at all — and it does not have to be yours.",
+          "City-level location at most; never your neighbourhood, school or employer.",
+          "No social handles, phone numbers or email in the first conversation, however well it is going.",
+          "Nothing on camera you would mind being screenshotted.",
+          "Browser permissions reviewed: camera and microphone allowed only while you are chatting.",
+        ],
+      },
+      {
+        heading: "When a conversation goes well",
+        paragraphs: [
+          "The hardest privacy decisions happen in good conversations, not bad ones. You meet someone funny and kind, the call runs long, and moving to a messaging app feels like the natural next step. Sometimes it genuinely is — adults are allowed to make friends. But slow it down: a second conversation on the site first, a handle you can abandon rather than your main account, and never a phone number, which is tied to your identity in ways a username is not. Anyone who pressures you to move platforms quickly, or gets angry when you decline, has just told you something important about themselves. Believe them, and end the call.",
+        ],
+      },
+      {
+        heading: "If something goes wrong",
+        paragraphs: [
+          "If someone threatens to share a screenshot, blackmails you, or will not leave you alone, stop engaging, end the call, and report it with the in-call report button so the session reference is captured. Blackmail and threats are crimes in most places — your local police take them seriously even when the other person is anonymous, and platforms cooperate with lawful requests. Do not pay, do not send more material, and do not negotiate. The guide on avoiding scams covers the common scripts in detail.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can a stranger find my exact location from a random chat?",
+        a: "Not from the site itself. They see what your camera shows and what you tell them. Background details and oversharing are the realistic risks, which is why the checklist above focuses on those.",
+      },
+      {
+        q: "Is text chat more private than video?",
+        a: "In some ways, yes: no face, no background, no voice. But text makes oversharing easier because typing feels less exposed. The same rules about findable details apply.",
+      },
+      {
+        q: "Should I use a VPN for random chat?",
+        a: "For most people it is optional. If hiding your network region matters for your safety or work, a reputable VPN helps; it does nothing about screenshots or what you say.",
+      },
+    ],
+  },
+
+  {
+    slug: "guides/text-chat-with-strangers",
+    kind: "guide",
+    title: "Text Chat With Strangers: How to Do It Well",
+    heading: "Text chat with strangers: how to do it well",
+    description:
+      "Why text-only random chat suits some people better than video, how conversation pacing differs without faces, and how to stay safe and interesting in text.",
+    updated: UPDATED,
+    intro:
+      "Not everyone wants to be on camera, and some of the best random conversations happen in text. Typing changes the rhythm of meeting a stranger: it is slower, more deliberate, easier to leave, and — for language learners, shy people, and anyone chatting late at night in a shared house — often simply better. This guide covers how text chat differs from video, how to keep it alive, and where its particular traps are.",
+    sections: [
+      {
+        heading: "Why people choose text",
+        paragraphs: [
+          "Privacy is the obvious reason: no face, no voice, no background. But there are quieter advantages. Text gives you time to think, which helps if you are speaking a second language or simply not a fast talker. It works on a weak connection, in a quiet room, and on a device with no working camera. And because neither person is performing for a lens, text conversations often get honest faster — people write things they would not say out loud to a face.",
+          "The trade-off is signal. Without tone of voice or expression, jokes land flat, pauses are ambiguous, and a short reply can read as cold when it only means the other person is typing slowly. Most failed text chats fail on pacing, not content.",
+        ],
+      },
+      {
+        heading: "Pacing: the skill nobody teaches",
+        paragraphs: [
+          "In video, silence is shared. In text, silence is a question: are they bored, busy, or gone? Good text chatters manage that ambiguity. They send a short message quickly rather than a perfect paragraph slowly. They break a longer thought into two or three messages so the other person can respond to the first part. And they narrate delays that matter — a quick “one sec, door” saves a conversation that a two-minute silence would kill.",
+          "Match energy roughly. If they write sentences, write sentences; if they write fragments, fragments are fine. Answering a three-word message with a wall of text feels like a lecture, and answering a thoughtful paragraph with “lol” feels like a dismissal. Neither is a moral failing, but both end chats.",
+        ],
+      },
+      {
+        heading: "Opening well in text",
+        paragraphs: [
+          "“Hi” is a doorbell, not a conversation. The opener that works in text is a small, specific offering plus an easy question: something about your evening, your city, what you are listening to, followed by the same question back. It gives the stranger material to respond to and proves a human is typing. If you set interests or a topic before matching, open on that shared ground — it is the closest thing text chat has to eye contact.",
+          "Avoid the interrogation pattern: question, question, question, with nothing of yourself in between. Every question you ask, answer too. That single habit separates conversations from interviews.",
+        ],
+      },
+      {
+        heading: "Safety in text mode",
+        paragraphs: [
+          "Text feels safer, and mostly is, but it has its own scripts. Links are the big one: a stranger who sends a link early — to photos, to a “better” chat site, to a profile that needs verification — is running a scam or a funnel, which is why Random Live blocks links in chat messages. Requests to move to another platform within the first minutes deserve the same suspicion, however friendly the conversation feels.",
+          "Oversharing is easier in text because typing feels private. It is not: everything you write can be screenshotted, and a patient stranger can assemble a city, a school, a workplace and a routine from innocent answers. Share opinions and stories freely; share findable facts slowly or never. Our privacy guide goes through the checklist in full.",
+        ],
+      },
+      {
+        heading: "Keeping it alive past five minutes",
+        paragraphs: [
+          "Text conversations live on threads. When the other person mentions anything specific — a job, a trip, a strong opinion about a film — pull that thread instead of returning to your list of questions. Specifics invite stories, and stories are what make a stranger feel like a person. The conversation-topics guide is organised by interest for exactly this moment.",
+          "And when it dies, let it. Some matches are simply not a fit, and in text you will know within a dozen messages. A warm one-line goodbye and the Next button is not rejection; it is how the medium works. The next stranger is thirty seconds away, and they might be the conversation you remember.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is text chat safer than video chat?",
+        a: "It removes your face, voice and background from the equation, which is a real privacy gain. The remaining risks are links, platform-switching pressure and oversharing — all covered above.",
+      },
+      {
+        q: "Why do text chats die so quickly?",
+        a: "Usually pacing: slow replies, one-word answers, or an interrogation pattern. Send shorter messages faster, answer your own questions, and follow specific threads.",
+      },
+      {
+        q: "Can I switch from text to video mid-conversation?",
+        a: "Only by starting a new match in video mode. If a text conversation is going well, there is no obligation to move to camera — plenty of people prefer to stay in text.",
+      },
+    ],
+  },
+
+  {
+    slug: "guides/healthy-boundaries-online-chat",
+    kind: "guide",
+    title: "Healthy Boundaries in Online Chat With Strangers",
+    heading: "Healthy boundaries in online chat with strangers",
+    description:
+      "How to enjoy random chat without it taking over your evening or your head: time limits, emotional boundaries, ending conversations, and knowing when to log off.",
+    updated: UPDATED,
+    intro:
+      "Random chat is a strange little pleasure: five minutes with a stranger can be the best part of a day, and the search for the next good conversation can quietly eat an evening. This guide is about keeping the pleasure and skipping the cost — practical boundaries for your time, your attention and your feelings, written by people who run a random chat site and would rather you used it well than used it constantly.",
+    sections: [
+      {
+        heading: "Decide the session before you start",
+        paragraphs: [
+          "The single most effective boundary is set before the first match: how long, and what for. “Twenty minutes to practise Spanish.” “Three conversations, then dinner.” “Until ten, because I am lonely tonight and that is fine.” A session with a shape ends on purpose; a session without one ends when you are tired, irritated or chasing one more good match to end on a high — and that last pattern, the slot-machine pull of Next, is the one that turns a pleasant half hour into two hours you did not choose.",
+          "Notice the difference between enjoying conversations and hunting for them. If you are pressing Next every twenty seconds looking for someone better, you are no longer chatting; you are scrolling with extra steps. That is the moment to close the tab, not the moment to keep going.",
+        ],
+      },
+      {
+        heading: "Emotional boundaries with strangers",
+        paragraphs: [
+          "A good random conversation can feel surprisingly intimate. Anonymity lowers defences, and people disclose things to a stranger they have not told friends. Receiving that well is a kindness; carrying it afterwards is not your job. You can listen, respond like a human, and still let the conversation end when it ends. You are not their therapist, their rescue, or their new best friend, and a stranger who tries to make you responsible for their wellbeing within one call is asking for something no random chat can safely hold.",
+          "The same applies in reverse. If you notice you are opening up to strangers because it feels easier than talking to people in your life, that is useful information about your life, not a reason to stop chatting — but it is a reason to also talk to someone who knows your name. Random chat is a supplement to a social life. When it becomes the whole of one, it stops working even as a supplement, because every conversation starts carrying weight it cannot bear.",
+        ],
+      },
+      {
+        heading: "Boundaries inside a conversation",
+        paragraphs: [
+          "You never owe a stranger a topic, an answer, your camera, or your continued presence. “I would rather not talk about that” is a complete sentence, and so is pressing End. Practise the small refusals — declining a personal question, declining to move platforms, declining to stay longer — because they are much easier in the moment when they are already familiar sentences.",
+          "Watch for the slow escalations: compliments that keep steering personal, questions that keep narrowing toward where you live or whether you are alone, requests framed as jokes. Healthy conversations do not need you to defend a boundary twice. If you have said no once and the subject returns, the conversation has told you what it is. End it without a closing argument.",
+        ],
+      },
+      {
+        heading: "After a bad conversation",
+        paragraphs: [
+          "Sooner or later you will meet someone rude, creepy or cruel, because that is the honest arithmetic of strangers. Two things help. First, do not let the worst match set the terms for the next one — take a break, get water, and only return if you actually want to. Second, report what broke the rules, not because reporting fixes your evening, but because it is the one action that makes the next person's evening better. Then let it go. A stranger's behaviour in a five-minute call is data about them, not a verdict on you.",
+        ],
+      },
+      {
+        heading: "Knowing when to log off for a while",
+        paragraphs: [
+          "Take a longer break if you notice any of these: you are chatting to avoid sleep, work or a difficult conversation offline; your mood depends on whether strangers are kind to you tonight; you feel worse after most sessions than before them; or you are keeping the habit secret in a way that feels like shame rather than privacy. None of that makes you a bad person or the site a bad place. It means the balance is off, and balance is fixable — with a pause, with people who know you, and if loneliness is persistent and heavy, with proper support in your country, which will always do more than a random match can.",
+          "Used with a shape and a stopping point, talking to strangers is one of the internet's remaining good ideas. Keep it that size.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "How long should a random chat session be?",
+        a: "Whatever you decided before starting. Twenty to forty minutes suits most people; the important part is that the limit was chosen in advance, not negotiated with yourself mid-scroll.",
+      },
+      {
+        q: "Is it normal to feel attached to someone I met in random chat?",
+        a: "It happens, because anonymity accelerates intimacy. Enjoy the conversation for what it is, move slowly if you stay in contact, and keep your offline friendships fed too.",
+      },
+      {
+        q: "What if random chat is making me feel worse?",
+        a: "Take a real break, and talk to people who know you. If loneliness is persistent, local support services and professionals help far more than another match will.",
+      },
+    ],
+  },
+
+  {
     slug: "privacy",
     kind: "legal",
     title: "Privacy Policy | Random Live",
@@ -887,7 +1212,7 @@ export const ARTICLES: Article[] = [
       "What Random Live stores, what it never records, how cookies and advertising work, and how to have your data removed.",
     updated: UPDATED,
     intro:
-      "This policy explains what data Random Live handles when you use the site. It is written to be read, not to be survived. Last updated 5 December 2026.",
+      "This policy explains what data Random Live handles when you use the site. It is written to be read, not to be survived. Last updated 31 December 2026.",
     sections: [
       {
         heading: "What we collect",
@@ -952,7 +1277,7 @@ export const ARTICLES: Article[] = [
       "The rules for using Random Live: age requirement, acceptable behaviour, moderation and the limits of the service.",
     updated: UPDATED,
     intro:
-      "These terms are the agreement between you and Random Live. By using the site you accept them. Last updated 5 December 2026.",
+      "These terms are the agreement between you and Random Live. By using the site you accept them. Last updated 31 December 2026.",
     sections: [
       {
         heading: "Who may use the service",
@@ -977,7 +1302,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Moderation",
         paragraphs: [
-          "We may remove content, end sessions, block access or ban a user at our discretion, with or without notice, where we believe these terms or applicable law have been broken. Reports are reviewed by a human; blocking a person prevents future matching with them.",
+          "We may remove content, end sessions, block access or ban a user at our discretion, with or without notice, where we believe these terms or applicable law have been broken. Reports submitted in a call are logged with the session reference and reviewed by the maintainer; review is not instant, because the site is run by one person. The matchmaker also avoids immediately re-matching you with a recent partner.",
         ],
       },
       {
@@ -1017,7 +1342,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Safety reports first",
         paragraphs: [
-          "If someone broke the rules during a call, the fastest route is the report button inside the call itself: it captures the session reference so the conversation can actually be reviewed. Blocking the person at the same time prevents you from being matched with them again.",
+          "If someone broke the rules during a call, the fastest route is the report button inside the call itself: it sends the category, your note and the session reference to the server for the maintainer to review. End the call first if you feel unsafe — leaving never needs a reason, and the matchmaker avoids immediately pairing you with a recent partner again.",
           "For something urgent — a threat, blackmail, or anything involving a minor — report it to your local police first. We will cooperate with lawful requests.",
         ],
       },
