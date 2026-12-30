@@ -61,6 +61,11 @@ const ROUTES: Record<string, RouteMeta> = {
     description:
       "How matching, peer-to-peer video, filters, reporting and moderation work on Random Live, explained in plain English.",
   },
+  "/about": {
+    title: "About Random Live — Who Runs It and Why",
+    description:
+      "Random Live is a small, independently run one-to-one random video and text chat service for adults. Who maintains it, how it is funded, and the principles it is built on.",
+  },
   "/guides": {
     title: "Random Chat Guides — Safety, Icebreakers & Language Practice",
     description:
