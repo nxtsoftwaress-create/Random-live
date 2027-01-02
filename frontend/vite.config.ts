@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import { ARTICLES, SITE_URL, type Article } from "./src/content/articles";
+import { OG_IMAGE_BASE64 } from "./src/seo/ogImage";
 
 const PUBLISHER_RE = /ca-pub-\d{16}/;
 
@@ -69,6 +70,8 @@ interface StaticPage {
   body?: string;
   /** Populates Article structured data. */
   updated?: string;
+  /** Visible Q&A on the page; emitted as FAQPage structured data. */
+  faq?: { q: string; a: string }[];
 }
 
 function escapeHtml(value: string): string {
@@ -162,6 +165,29 @@ function homeBody(): string {
   ].join("\n");
 }
 
+const SAFETY_FAQ = [
+  {
+    q: "Is my age verified on Random Live?",
+    a: "No. The service is 18+ and age is self-declared on the safety screen. We do not collect identity documents from guests, and a confirmation screen is not verification. If you believe you have been matched with someone under 18, end the call immediately and report it.",
+  },
+  {
+    q: "Are calls recorded or watched by moderators?",
+    a: "No. Video and audio travel directly between the two browsers and are not recorded, stored or watched by Random Live. That also means nobody monitors calls live and there is no recording to review afterwards.",
+  },
+  {
+    q: "What happens when I report someone?",
+    a: "The report sends the category, your optional note and the session reference to the server, where it is logged for the maintainer to review. The site is run by one person, so review is not instant. Guest sessions that break the rules can be banned.",
+  },
+  {
+    q: "Can the other person record or screenshot me?",
+    a: "We never record video or audio, but no website can stop someone photographing their own screen. Recording or screenshots without consent break the rules; treat a random chat like a public room and never share anything you would not want repeated.",
+  },
+  {
+    q: "What should I do if a conversation feels unsafe?",
+    a: "End the call — leaving is one tap, needs no explanation and carries no penalty — then use the report button so the session reference is captured for review. For threats, extortion or anything illegal, contact your local police as well.",
+  },
+];
+
 /** Safety page body: the rules and limits, visible before any JavaScript. */
 function safetyBody(): string {
   return [
@@ -175,6 +201,12 @@ function safetyBody(): string {
     "<p>Video and audio travel directly between the two browsers and are not recorded, stored or watched by Random Live. That protects your privacy, and it also means nobody is monitoring calls live and there is no recording to review afterwards. The site is run by one person, so report review is not instant and there is no 24-hour moderation team. Your fastest protection is always the End button: leaving is one tap, needs no explanation, and carries no penalty.</p>",
     "<h2>Protecting yourself</h2>",
     "<p>Share opinions and stories freely; share findable facts — full name, neighbourhood, school, employer, phone number, social handles — slowly or never. Check what your camera shows behind you, use headphones, and assume anything on screen could be screenshotted. Be suspicious of anyone who pushes you to move to another platform quickly, sends links, or asks for money, gift cards or verification codes: those are the standard scam scripts, covered in detail in our guides.</p>",
+    "<h2>Reporting, step by step</h2>",
+    "<p>During a call, open the report button and pick the category that fits — harassment, sexual content, threats, scam or spam, or a suspected minor — and add a short note if it helps. Submitting sends the category, your note and the session reference to the server, where the report is logged for the maintainer to review; you see a real confirmation, or a real error if it did not send. Because video is peer-to-peer and never recorded, a report cannot attach a recording: the session reference is what lets the maintainer find and ban a guest session that broke the rules. Reporting does not tell the other person who reported them, and it never obliges you to stay in the call — end first, report second, in whichever order feels safer.</p>",
+    "<h2>If something goes wrong</h2>",
+    "<p>For nudity, harassment or pressure: end the call and report it; you owe nobody a warning or an explanation. For a scam attempt — a crypto pitch, a gift-card request, a link you are pushed to open, a threat to share a recording unless you pay — do not pay, do not open the link, and do not move to another app to continue the conversation; end, report, and read the scam guide below, which walks through each script. For threats, extortion, or any sign a minor is involved, end the call, report it here, and contact your local police or a child-safety hotline in your country as well — a one-person website is not a substitute for them. If a conversation leaves you shaken, it is fine to stop for the day; the healthy-boundaries guide covers knowing when to log off.</p>",
+    "<h2>Common safety questions</h2>",
+    ...SAFETY_FAQ.flatMap((item) => [`<h3>${item.q}</h3>`, `<p>${item.a}</p>`]),
     `<p><a href="${SITE_URL}/guides/random-video-chat-safety">Random video chat safety checklist</a> · <a href="${SITE_URL}/guides/avoiding-scams-in-random-chat">Avoiding scams in random chat</a> · <a href="${SITE_URL}/guides/privacy-in-random-chat">Privacy in random chat</a> · <a href="${SITE_URL}/contact">Contact and report a problem</a> · <a href="${SITE_URL}/privacy">Privacy policy</a> · <a href="${SITE_URL}/terms">Terms of use</a></p>`,
   ].join("\n");
 }
@@ -192,7 +224,8 @@ const STATIC_PAGES: StaticPage[] = [
     description:
       "Age requirements, reporting, blocking and moderation on Random Live — plus how little data we keep by design.",
     body: safetyBody(),
-    updated: "2026-12-31",
+    faq: SAFETY_FAQ,
+    updated: "2027-01-02",
   },
   {
     path: "guides",
@@ -255,10 +288,20 @@ function writeStaticPages(): void {
         mainEntityOfPage: url,
         publisher: { "@type": "Organization", name: "Random Live", url: SITE_URL },
       });
-      html = html.replace(
-        "</head>",
-        `<script type="application/ld+json">${structuredData}</script>\n</head>`,
-      );
+      let headExtra = `<script type="application/ld+json">${structuredData}</script>`;
+      if (page.faq && page.faq.length > 0) {
+        const faqData = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: page.faq.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        });
+        headExtra += `\n<script type="application/ld+json">${faqData}</script>`;
+      }
+      html = html.replace("</head>", `${headExtra}\n</head>`);
     }
 
     const dir = fileURLToPath(new URL(`./dist/${page.path}`, import.meta.url));
@@ -268,6 +311,17 @@ function writeStaticPages(): void {
     } catch {
       /* read-only or missing dist — skip */
     }
+  }
+
+  // Social share image: embedded base64 (text-only push route), written
+  // as a real PNG here so og:image / twitter:image resolve live.
+  try {
+    writeFileSync(
+      fileURLToPath(new URL("./dist/og-image.png", import.meta.url)),
+      Buffer.from(OG_IMAGE_BASE64, "base64"),
+    );
+  } catch {
+    /* read-only or missing dist — skip */
   }
 
   // Homepage last: static pages above are derived from the bare shell, so

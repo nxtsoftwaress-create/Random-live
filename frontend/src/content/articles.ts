@@ -38,7 +38,7 @@ export interface Article {
 export const SITE_URL = "https://random-live.vercel.app";
 export const REPO_URL = "https://github.com/nxtsoftwaress-create/Random-live";
 
-const UPDATED = "2026-12-31";
+const UPDATED = "2027-01-02";
 
 export const ARTICLES: Article[] = [
   {
@@ -47,7 +47,7 @@ export const ARTICLES: Article[] = [
     title: "How Random Live Works — Matching, Video & Moderation",
     heading: "How Random Live works",
     description:
-      "A plain-English guide to how Random Live matches you with a stranger, how peer-to-peer video works, what the filters do and how moderation and reporting are handled.",
+      "How Random Live matches you with a stranger, how peer-to-peer video works, and how filters, reporting and moderation are handled — in plain English.",
     updated: UPDATED,
     intro:
       "Random Live is a one-to-one random chat service. You open the site, choose a few preferences if you want to, and are paired with one other person for a video or text conversation. There is no feed, no follower count and no algorithm deciding what you should watch — only a matchmaker trying to find someone who is also waiting to talk right now.",
@@ -211,7 +211,7 @@ export const ARTICLES: Article[] = [
     title: "62 Icebreaker Questions That Actually Start a Conversation",
     heading: "62 icebreaker questions that actually start a conversation",
     description:
-      "A grouped list of icebreaker questions for random video chat — light, curious, funny and deeper — plus how to ask them without turning the call into an interview.",
+      "Icebreaker questions for random video chat — light, curious, funny and deeper — plus how to ask them without turning the call into an interview.",
     updated: UPDATED,
     intro:
       "\"Hi\" and then silence is the most common way a random chat ends early. The fix is not a clever opening line — it is a question specific enough to answer in one sentence and open enough to continue. Here are the ones that work, grouped by how much they ask of the other person.",
@@ -522,7 +522,7 @@ export const ARTICLES: Article[] = [
     title: "Making Friends Online as an Adult — Safely, Without Oversharing",
     heading: "Making friends online as an adult, without oversharing",
     description:
-      "How adults actually turn random chats into real friendships: pacing trust, moving to other apps safely, spotting one-sided connections, and keeping boundaries that hold.",
+      "How adults turn random chats into real friendships: pacing trust, moving to other apps safely, spotting one-sided connections, and keeping boundaries.",
     updated: UPDATED,
     intro:
       "Adult friendship is harder than it used to be. Work is remote, school friends have scattered, and most social apps are built around broadcasting rather than talking. One-to-one random chat is one of the few places left where you simply meet a stranger and talk — which is why people do make genuine friends there. This guide is about doing that well: how a five-minute conversation becomes a friendship, and how to pace trust so that getting closer never means getting exposed.",
@@ -601,7 +601,7 @@ export const ARTICLES: Article[] = [
     title: "Avoiding Scams in Random Chat: Scripts, Red Flags & Recovery",
     heading: "Avoiding scams in random chat: scripts, red flags and recovery",
     description:
-      "The exact scam scripts used in random video and text chat — crypto pitches, recording threats, romance and job scams — how to recognise each in the first minute, and what to do if you already fell for one.",
+      "The scam scripts used in random chat — crypto pitches, recording threats, romance and job scams — how to spot each fast, and what to do if you fell for one.",
     updated: UPDATED,
     intro:
       "Scammers use random chat for the same reason everyone else does: it puts them face to face with a stranger in seconds, with no account history to check. The good news is that scams are scripts, not improvisation. Once you know the handful of scripts in circulation, you can recognise one in the first minute — usually before any harm is done. This guide walks through each script, the moment it gives itself away, and what to do if you are already partway into one.",
@@ -678,7 +678,7 @@ export const ARTICLES: Article[] = [
     title: "Language Practice on Video Chat: A Complete Method",
     heading: "Language practice on video chat: a complete method",
     description:
-      "Turn random video chat into serious language practice: setting up exchanges, structuring a 30-minute session, correcting each other kindly, building vocabulary, and staying safe while you learn.",
+      "Turn random video chat into serious language practice: set up exchanges, structure a 30-minute session, correct kindly, build vocabulary, and stay safe.",
     updated: UPDATED,
     intro:
       "Apps teach you words; people teach you a language. Random video chat is one of the fastest ways to get real speaking practice, because it supplies the one thing courses cannot: a native speaker, right now, who will react to what you actually say. Used casually it is fun. Used with a method, it is how people become genuinely conversational. Here is the method — how to find partners, structure a session, handle correction, and turn random chats into steady progress.",
@@ -755,7 +755,7 @@ export const ARTICLES: Article[] = [
     title: "Conversation Topics by Interest: What to Talk About on Random Chat",
     heading: "Conversation topics by interest: what to talk about",
     description:
-      "Deep conversation topics organised by interest — music, film, sport, food, travel, gaming, books and work — with follow-up questions that keep a random chat alive past the first minute.",
+      "Conversation topics by interest — music, film, sport, food, travel, gaming, books and work — with follow-ups that keep a random chat alive.",
     updated: UPDATED,
     intro:
       "“Where are you from?” buys you thirty seconds. What buys you thirty minutes is a shared interest explored properly — not just naming favourites, but comparing, recommending, disagreeing and telling the stories behind them. This guide organises conversation topics by interest, with the follow-up questions that turn a topic into a conversation. Pick the section that fits the person in front of you, or use the interest filters to meet people who already share yours.",
@@ -853,7 +853,7 @@ export const ARTICLES: Article[] = [
     title: "Camera & Microphone Not Working? Video Chat Troubleshooting Guide",
     heading: "Camera and microphone troubleshooting for video chat",
     description:
-      "Fix the common video chat problems step by step: blocked permissions, black screen, echo, frozen video, no audio, and accessibility options including text chat and captions.",
+      "Fix common video chat problems step by step: blocked permissions, black screen, echo, frozen video, no audio, plus text chat and caption options.",
     updated: UPDATED,
     intro:
       "Most video chat problems are not broken hardware. They are a permission the browser remembered, another app holding the camera, or a network struggling with upload speed. This guide works through the failures in the order they actually occur, from the thirty-second fixes to the deeper ones, and finishes with accessibility options for people who cannot — or prefer not to — use voice and video at all.",
@@ -935,7 +935,7 @@ export const ARTICLES: Article[] = [
     title: "About Random Live — Who Runs It and Why",
     heading: "About Random Live",
     description:
-      "Random Live is a small, independently run one-to-one random video and text chat service for adults. Who maintains it, how it is funded, and the principles it is built on.",
+      "Random Live is a small, independently run random video and text chat service for adults. Who maintains it, how it is funded, and its principles.",
     updated: UPDATED,
     intro:
       "Random Live is a small, independently run website that pairs two adults for a one-to-one video or text conversation. It exists for a simple reason: most of the internet is now feeds, followers and performance, and there are very few places left where you can simply talk to a stranger for five minutes with nothing to sell and nothing to prove. This page explains who runs the site, how it pays for itself, and what it deliberately does not do.",
@@ -1007,7 +1007,7 @@ export const ARTICLES: Article[] = [
     title: "Privacy in Random Chat: What Strangers Can and Cannot See",
     heading: "Privacy in random chat: what strangers can and cannot see",
     description:
-      "What the person you are matched with can actually learn about you in random video chat — your background, your connection, your words — and the practical steps that keep you anonymous.",
+      "What a stranger can actually learn about you in random video chat — background, connection, words — and the practical steps that keep you anonymous.",
     updated: UPDATED,
     intro:
       "Random chat feels anonymous because there is no profile, but anonymity is a set of small decisions, not a default. This guide walks through exactly what a stranger can and cannot see during a one-to-one video or text conversation, where the real leaks are, and the habits that close them. None of it requires technical skill — most of it is about what is behind you and what you say in the first two minutes.",
@@ -1147,7 +1147,7 @@ export const ARTICLES: Article[] = [
     title: "Healthy Boundaries in Online Chat With Strangers",
     heading: "Healthy boundaries in online chat with strangers",
     description:
-      "How to enjoy random chat without it taking over your evening or your head: time limits, emotional boundaries, ending conversations, and knowing when to log off.",
+      "Enjoy random chat without it taking over your evening: time limits, emotional boundaries, ending conversations, and knowing when to log off.",
     updated: UPDATED,
     intro:
       "Random chat is a strange little pleasure: five minutes with a stranger can be the best part of a day, and the search for the next good conversation can quietly eat an evening. This guide is about keeping the pleasure and skipping the cost — practical boundaries for your time, your attention and your feelings, written by people who run a random chat site and would rather you used it well than used it constantly.",

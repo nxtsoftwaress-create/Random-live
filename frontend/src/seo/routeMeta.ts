@@ -64,12 +64,12 @@ const ROUTES: Record<string, RouteMeta> = {
   "/about": {
     title: "About Random Live — Who Runs It and Why",
     description:
-      "Random Live is a small, independently run one-to-one random video and text chat service for adults. Who maintains it, how it is funded, and the principles it is built on.",
+      "Random Live is a small, independently run random video and text chat service for adults. Who maintains it, how it is funded, and its principles.",
   },
   "/guides": {
     title: "Random Chat Guides — Safety, Icebreakers & Language Practice",
     description:
-      "Practical guides for one-to-one random video chat: safety, avoiding scams, making friends, icebreakers, etiquette, language practice and camera troubleshooting.",
+      "Practical guides for one-to-one random video chat: staying safe, icebreaker questions, etiquette and language practice.",
   },
   "/privacy": {
     title: "Privacy Policy | Random Live",
@@ -138,7 +138,11 @@ export function applyRouteSeo(rawPathname: string): void {
   setMeta("property", "og:description", meta.description);
   setMeta("property", "og:type", "website");
   setMeta("property", "og:url", url);
-  setMeta("name", "twitter:card", "summary");
+  setMeta("property", "og:image", `${BASE_URL}/og-image.png`);
+  setMeta("property", "og:image:width", "1200");
+  setMeta("property", "og:image:height", "630");
+  setMeta("name", "twitter:card", "summary_large_image");
+  setMeta("name", "twitter:image", `${BASE_URL}/og-image.png`);
   setMeta("name", "twitter:title", meta.title);
   setMeta("name", "twitter:description", meta.description);
   setMeta("name", "robots", NOINDEX_ROUTES.has(pathname) ? "noindex,follow" : "index,follow");
