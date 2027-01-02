@@ -1,0 +1,39 @@
+# Random Live
+
+> Random Live is a free one-to-one random video and text chat service for adults (18+). Visitors confirm their age (self-declared, not identity-verified), continue as guests with no account, and are matched with one other person waiting to talk. Video and audio travel peer-to-peer between the two browsers and are never recorded, stored or watched by the service.
+
+## How it works
+- Matching: video or text queue; optional mutual filters (language, interests, topic, country, age range); search widens after about ten seconds; recent partners are not immediately re-matched. Next ends a call and finds someone new; End stops.
+- Cost: free, no account, no paid tier. Advertising on content pages covers running costs; ads are not placed inside calls.
+- Full explanation: https://random-live.vercel.app/how-it-works
+
+## Safety and limits (stated plainly)
+- 18+ only; age is self-declared on the safety screen, not verified with identity documents.
+- Chat messages pass a filter that blocks links and abusive terms.
+- Every call has a report button; reports send the category, optional note and session reference to the server for the maintainer to review. The service is run by one person, so review is not instant and there is no 24-hour moderation team.
+- Calls are not monitored live and there is no recording to review afterwards. Leaving a call is one tap, with no penalty.
+- Rules and self-protection guidance: https://random-live.vercel.app/safety
+
+## Guides
+- Random video chat safety checklist: https://random-live.vercel.app/guides/random-video-chat-safety
+- Avoiding scams in random chat: https://random-live.vercel.app/guides/avoiding-scams-in-random-chat
+- Privacy in random chat: https://random-live.vercel.app/guides/privacy-in-random-chat
+- Healthy boundaries in online chat: https://random-live.vercel.app/guides/healthy-boundaries-online-chat
+- Making friends online safely: https://random-live.vercel.app/guides/making-friends-online-safely
+- Icebreaker questions: https://random-live.vercel.app/guides/icebreaker-questions
+- Conversation topics by interest: https://random-live.vercel.app/guides/conversation-topics-by-interest
+- Video chat etiquette: https://random-live.vercel.app/guides/video-chat-etiquette
+- Text chat with strangers: https://random-live.vercel.app/guides/text-chat-with-strangers
+- Language exchange: https://random-live.vercel.app/guides/language-exchange
+- Language practice on video chat: https://random-live.vercel.app/guides/language-practice-video-chat
+- Camera and microphone troubleshooting: https://random-live.vercel.app/guides/camera-and-microphone-troubleshooting
+- All guides: https://random-live.vercel.app/guides
+
+## Key pages
+- Home: https://random-live.vercel.app/
+- How it works: https://random-live.vercel.app/how-it-works
+- Safety and community rules: https://random-live.vercel.app/safety
+- About (who runs it and why): https://random-live.vercel.app/about
+- Privacy policy: https://random-live.vercel.app/privacy
+- Terms of use: https://random-live.vercel.app/terms
+- Contact and report a problem: https://random-live.vercel.app/contact
